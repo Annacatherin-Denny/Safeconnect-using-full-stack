@@ -1,0 +1,897 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>MedInfo Hub - Registration</title>
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css">
+    <style>
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+            font-family: 'Segoe UI', Tahoma, Geneva, Verdana, sans-serif;
+        }
+        
+        :root {
+            --primary: #6a11cb;
+            --secondary: #2575fc;
+            --accent: #ff4d94;
+            --light: #f8f9fa;
+            --dark: #212529;
+            --success: #28a745;
+            --warning: #ffc107;
+            --danger: #dc3545;
+            --gray: #6c757d;
+        }
+        
+        body {
+            background: linear-gradient(135deg, #f5f7fa 0%, #c3cfe2 100%);
+            min-height: 100vh;
+            color: var(--dark);
+            display: flex;
+            flex-direction: column;
+        }
+        
+        .container {
+            max-width: 1200px;
+            margin: 0 auto;
+            padding: 20px;
+            flex: 1;
+        }
+        
+        header {
+            background: linear-gradient(to right, var(--primary), var(--secondary));
+            color: white;
+            padding: 15px 0;
+            box-shadow: 0 4px 12px rgba(0, 0, 0, 0.1);
+        }
+        
+        .header-content {
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+        }
+        
+        .logo {
+            display: flex;
+            align-items: center;
+            gap: 10px;
+            font-size: 24px;
+            font-weight: 700;
+        }
+        
+        .logo i {
+            color: var(--accent);
+        }
+        
+        nav ul {
+            display: flex;
+            list-style: none;
+            gap: 25px;
+        }
+        
+        nav a {
+            color: white;
+            text-decoration: none;
+            font-weight: 500;
+            transition: all 0.3s ease;
+            padding: 5px 10px;
+            border-radius: 4px;
+        }
+        
+        nav a:hover {
+            background: rgba(255, 255, 255, 0.2);
+        }
+        
+        .auth-buttons {
+            display: flex;
+            gap: 15px;
+        }
+        
+        .btn {
+            padding: 10px 20px;
+            border-radius: 50px;
+            border: none;
+            font-weight: 600;
+            cursor: pointer;
+            transition: all 0.3s ease;
+            display: inline-flex;
+            align-items: center;
+            gap: 8px;
+        }
+        
+        .btn-primary {
+            background: var(--accent);
+            color: white;
+        }
+        
+        .btn-outline {
+            background: transparent;
+            border: 2px solid white;
+            color: white;
+        }
+        
+        .btn-secondary {
+            background: var(--secondary);
+            color: white;
+        }
+        
+        .btn:hover {
+            transform: translateY(-2px);
+            box-shadow: 0 4px 8px rgba(0, 0, 0, 0.2);
+        }
+        
+        .registration-hero {
+            text-align: center;
+            padding: 40px 20px;
+            background: linear-gradient(135deg, rgba(106, 17, 203, 0.1) 0%, rgba(37, 117, 252, 0.1) 100%);
+            border-radius: 10px;
+            margin: 30px 0;
+        }
+        
+        .registration-hero h1 {
+            font-size: 2.5rem;
+            margin-bottom: 20px;
+            background: linear-gradient(to right, var(--primary), var(--secondary));
+            -webkit-background-clip: text;
+            -webkit-text-fill-color: transparent;
+        }
+        
+        .registration-hero p {
+            font-size: 1.1rem;
+            max-width: 700px;
+            margin: 0 auto;
+            color: var(--gray);
+        }
+        
+        .user-type-selector {
+            display: flex;
+            justify-content: center;
+            gap: 20px;
+            margin: 30px 0;
+        }
+        
+        .user-type-btn {
+            padding: 15px 30px;
+            border: 2px solid var(--primary);
+            border-radius: 10px;
+            background: white;
+            color: var(--primary);
+            font-weight: 600;
+            cursor: pointer;
+            transition: all 0.3s ease;
+            display: flex;
+            flex-direction: column;
+            align-items: center;
+            gap: 10px;
+            min-width: 200px;
+        }
+        
+        .user-type-btn:hover {
+            background: rgba(106, 17, 203, 0.1);
+        }
+        
+        .user-type-btn.active {
+            background: linear-gradient(to right, var(--primary), var(--secondary));
+            color: white;
+            border-color: transparent;
+        }
+        
+        .user-type-btn i {
+            font-size: 2rem;
+        }
+        
+        .registration-container {
+            display: grid;
+            grid-template-columns: 1fr 1fr;
+            gap: 40px;
+            margin: 40px 0;
+        }
+        
+        .registration-info {
+            background: white;
+            border-radius: 10px;
+            padding: 30px;
+            box-shadow: 0 10px 20px rgba(0, 0, 0, 0.1);
+            height: fit-content;
+        }
+        
+        .registration-info h2 {
+            color: var(--primary);
+            margin-bottom: 20px;
+            padding-bottom: 10px;
+            border-bottom: 2px solid var(--accent);
+        }
+        
+        .benefits-list {
+            list-style: none;
+            margin-top: 20px;
+        }
+        
+        .benefits-list li {
+            margin-bottom: 15px;
+            display: flex;
+            align-items: flex-start;
+            gap: 10px;
+        }
+        
+        .benefits-list i {
+            color: var(--success);
+            font-size: 20px;
+            margin-top: 2px;
+        }
+        
+        .registration-form {
+            background: white;
+            border-radius: 10px;
+            padding: 30px;
+            box-shadow: 0 10px 20px rgba(0, 0, 0, 0.1);
+        }
+        
+        .registration-form h2 {
+            color: var(--primary);
+            margin-bottom: 20px;
+            text-align: center;
+        }
+        
+        .form-group {
+            margin-bottom: 20px;
+        }
+        
+        .form-group label {
+            display: block;
+            margin-bottom: 8px;
+            font-weight: 500;
+        }
+        
+        .form-group input, .form-group select, .form-group textarea {
+            width: 100%;
+            padding: 12px 15px;
+            border: 1px solid #ddd;
+            border-radius: 8px;
+            font-size: 16px;
+            transition: all 0.3s ease;
+        }
+        
+        .form-group input:focus, .form-group select:focus, .form-group textarea:focus {
+            outline: none;
+            border-color: var(--primary);
+            box-shadow: 0 0 0 3px rgba(106, 17, 203, 0.2);
+        }
+        
+        .form-row {
+            display: grid;
+            grid-template-columns: 1fr 1fr;
+            gap: 15px;
+        }
+        
+        .password-strength {
+            height: 5px;
+            background: #eee;
+            border-radius: 5px;
+            margin-top: 5px;
+            overflow: hidden;
+        }
+        
+        .password-strength-bar {
+            height: 100%;
+            width: 0%;
+            transition: all 0.3s ease;
+        }
+        
+        .password-strength.weak .password-strength-bar {
+            background: var(--danger);
+            width: 30%;
+        }
+        
+        .password-strength.medium .password-strength-bar {
+            background: var(--warning);
+            width: 60%;
+        }
+        
+        .password-strength.strong .password-strength-bar {
+            background: var(--success);
+            width: 100%;
+        }
+        
+        .password-requirements {
+            font-size: 0.85rem;
+            color: var(--gray);
+            margin-top: 5px;
+        }
+        
+        .submit-btn {
+            background: linear-gradient(to right, var(--primary), var(--secondary));
+            color: white;
+            font-size: 1.1rem;
+            padding: 15px;
+            width: 100%;
+            border: none;
+            border-radius: 8px;
+            cursor: pointer;
+            transition: all 0.3s ease;
+            margin-top: 10px;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            gap: 10px;
+        }
+        
+        .submit-btn:hover {
+            transform: translateY(-3px);
+            box-shadow: 0 5px 15px rgba(0, 0, 0, 0.2);
+        }
+        
+        .login-link {
+            text-align: center;
+            margin-top: 20px;
+        }
+        
+        .login-link a {
+            color: var(--primary);
+            text-decoration: none;
+            font-weight: 500;
+        }
+        
+        .login-link a:hover {
+            text-decoration: underline;
+        }
+        
+        footer {
+            background: var(--dark);
+            color: white;
+            padding: 40px 0;
+            margin-top: 50px;
+        }
+        
+        .footer-content {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(250px, 1fr));
+            gap: 30px;
+        }
+        
+        .footer-section h3 {
+            margin-bottom: 20px;
+            font-size: 1.2rem;
+        }
+        
+        .footer-section ul {
+            list-style: none;
+        }
+        
+        .footer-section ul li {
+            margin-bottom: 10px;
+        }
+        
+        .footer-section a {
+            color: #ddd;
+            text-decoration: none;
+            transition: color 0.3s ease;
+        }
+        
+        .footer-section a:hover {
+            color: white;
+        }
+        
+        .copyright {
+            text-align: center;
+            margin-top: 30px;
+            padding-top: 20px;
+            border-top: 1px solid rgba(255, 255, 255, 0.1);
+        }
+        
+        @media (max-width: 900px) {
+            .registration-container {
+                grid-template-columns: 1fr;
+            }
+            
+            .form-row {
+                grid-template-columns: 1fr;
+            }
+            
+            .user-type-selector {
+                flex-direction: column;
+                align-items: center;
+            }
+        }
+        
+        @media (max-width: 768px) {
+            nav ul {
+                display: none;
+            }
+            
+            .registration-hero h1 {
+                font-size: 2rem;
+            }
+        }
+        
+        .modal {
+            display: none;
+            position: fixed;
+            top: 0;
+            left: 0;
+            width: 100%;
+            height: 100%;
+            background: rgba(0, 0, 0, 0.5);
+            z-index: 1000;
+            justify-content: center;
+            align-items: center;
+        }
+        
+        .modal-content {
+            background: white;
+            padding: 30px;
+            border-radius: 10px;
+            max-width: 500px;
+            width: 90%;
+            text-align: center;
+        }
+        
+        .modal h3 {
+            color: var(--primary);
+            margin-bottom: 15px;
+        }
+        
+        .credentials {
+            background: var(--light);
+            padding: 15px;
+            border-radius: 8px;
+            margin: 20px 0;
+            text-align: left;
+        }
+        
+        .credentials p {
+            margin: 10px 0;
+        }
+        
+        .close-btn {
+            background: var(--primary);
+            color: white;
+            border: none;
+            padding: 10px 20px;
+            border-radius: 5px;
+            cursor: pointer;
+        }
+        
+        .institution-info {
+            background: linear-gradient(135deg, rgba(106, 17, 203, 0.05) 0%, rgba(37, 117, 252, 0.05) 100%);
+            border-radius: 8px;
+            padding: 15px;
+            margin-bottom: 20px;
+            border-left: 4px solid var(--primary);
+        }
+        
+        .institution-info h4 {
+            color: var(--primary);
+            margin-bottom: 5px;
+        }
+        
+        .student-fields {
+            display: none;
+        }
+        
+        .individual-fields {
+            display: block;
+        }
+    </style>
+</head>
+<body>
+    <header>
+        <div class="container header-content">
+            <div class="logo">
+                <i class="fas fa-shield-alt"></i>
+                <span>MedInfo Hub</span>
+            </div>
+            <nav>
+                <ul>
+                    <li><a href="index.html">Home</a></li>
+                    <li><a href="about.html">About</a></li>
+                    <li><a href="features.html">Features</a></li>
+                    <li><a href="contact.html">Contact</a></li>
+                </ul>
+            </nav>
+            <div class="auth-buttons">
+                <a href="login.html" class="btn btn-outline"><i class="fas fa-sign-in-alt"></i> Login</a>
+                <a href="register.html" class="btn btn-primary"><i class="fas fa-user-plus"></i> Register</a>
+            </div>
+        </div>
+    </header>
+
+    <div class="container">
+        <section class="registration-hero">
+            <h1>Join Safeconnect</h1>
+            <p>Create your account to access safety features and emergency services</p>
+        </section>
+
+        <div class="user-type-selector">
+            <div class="user-type-btn active" data-type="individual">
+                <i class="fas fa-user"></i>
+                <span>Individual User</span>
+                <small>For general public users</small>
+            </div>
+            <div class="user-type-btn" data-type="student">
+                <i class="fas fa-user-graduate"></i>
+                <span>Student</span>
+                <small>For institution students</small>
+            </div>
+        </div>
+
+        <div class="registration-container">
+            <div class="registration-info">
+                <h2>Benefits of Registration</h2>
+                <p>By creating your account, you gain access to powerful safety features designed to protect you.</p>
+                
+                <ul class="benefits-list">
+                    <li>
+                        <i class="fas fa-check-circle"></i>
+                        <div>
+                            <strong>Emergency Alerts</strong>
+                            <p>Instantly notify authorities with your precise location during emergencies</p>
+                        </div>
+                    </li>
+                    <li>
+                        <i class="fas fa-check-circle"></i>
+                        <div>
+                            <strong>Safety Resources</strong>
+                            <p>Access safety information, tips, and local resources</p>
+                        </div>
+                    </li>
+                    <li>
+                        <i class="fas fa-check-circle"></i>
+                        <div>
+                            <strong>Quick Reporting</strong>
+                            <p>Report safety concerns directly to relevant authorities</p>
+                        </div>
+                    </li>
+                    <li>
+                        <i class="fas fa-check-circle"></i>
+                        <div>
+                            <strong>24/7 Support</strong>
+                            <p>Get help whenever you need it with our support system</p>
+                        </div>
+                    </li>
+                </ul>
+                
+                <div class="institution-info student-only">
+                    <h4>Student Registration</h4>
+                    <p>If you're a student, your institution should provide you with a student ID prefix and credentials. Contact your campus administrator if you don't have these details.</p>
+                </div>
+            </div>
+
+            <div class="registration-form">
+                <h2><i class="fas fa-user-plus"></i> Create Your Account</h2>
+                
+                <form id="registrationForm">
+                    <!-- Common fields for both user types -->
+                    <div class="form-row">
+                        <div class="form-group">
+                            <label for="firstName">First Name *</label>
+                            <input type="text" id="firstName" name="firstName" required>
+                        </div>
+                        
+                        <div class="form-group">
+                            <label for="lastName">Last Name *</label>
+                            <input type="text" id="lastName" name="lastName" required>
+                        </div>
+                    </div>
+                    
+                    <div class="form-group">
+                        <label for="email">Email Address *</label>
+                        <input type="email" id="email" name="email" required>
+                    </div>
+                    
+                    <div class="form-group">
+                        <label for="phone">Phone Number *</label>
+                        <input type="tel" id="phone" name="phone" required>
+                    </div>
+                    
+                    <div class="form-group">
+                        <label for="address">Address</label>
+                        <textarea id="address" name="address" rows="2"></textarea>
+                    </div>
+                    
+                    <!-- Student-specific fields -->
+                    <div class="student-fields">
+                        <div class="form-group">
+                            <label for="institutionId">Institution ID Prefix *</label>
+                            <input type="text" id="institutionId" name="institutionId" placeholder="e.g., SCH2023">
+                            <small>Provided by your institution</small>
+                        </div>
+                        
+                        <div class="form-group">
+                            <label for="studentId">Student ID Number *</label>
+                            <input type="text" id="studentId" name="studentId" placeholder="e.g., 12345">
+                            <small>Your unique student identification number</small>
+                        </div>
+                    </div>
+                    
+                    <!-- Individual-specific fields -->
+                    <div class="individual-fields">
+                        <div class="form-group">
+                            <label for="userType">Primary Use</label>
+                            <select id="userType" name="userType">
+                                <option value="personal">Personal Safety</option>
+                                <option value="professional">Work/Professional</option>
+                                <option value="travel">Travel Safety</option>
+                                <option value="other">Other</option>
+                            </select>
+                        </div>
+                    </div>
+                    
+                    <div class="form-group">
+                        <label for="username">Username *</label>
+                        <input type="text" id="username" name="username" required>
+                        <small>This will be your login username</small>
+                    </div>
+                    
+                    <div class="form-group">
+                        <label for="password">Password *</label>
+                        <input type="password" id="password" name="password" required>
+                        <div class="password-strength" id="passwordStrength">
+                            <div class="password-strength-bar"></div>
+                        </div>
+                        <div class="password-requirements">
+                            Password must contain at least 8 characters, including uppercase, lowercase, and numbers
+                        </div>
+                    </div>
+                    
+                    <div class="form-group">
+                        <label for="confirmPassword">Confirm Password *</label>
+                        <input type="password" id="confirmPassword" name="confirmPassword" required>
+                    </div>
+                    
+                    <div class="form-group">
+                        <label>
+                            <input type="checkbox" id="terms" name="terms" required>
+                            I agree to the <a href="#">Terms of Service</a> and <a href="#">Privacy Policy</a> *
+                        </label>
+                    </div>
+                    
+                    <button type="submit" class="submit-btn">
+                        <i class="fas fa-user-plus"></i> Create Account
+                    </button>
+                    
+                    <div class="login-link">
+                        <p>Already have an account? <a href="login.html">Login here</a></p>
+                    </div>
+                </form>
+            </div>
+        </div>
+    </div>
+
+    <div class="modal" id="successModal">
+        <div class="modal-content">
+            <i class="fas fa-check-circle" style="font-size: 50px; color: var(--success); margin-bottom: 15px;"></i>
+            <h3>Registration Successful!</h3>
+            <p>Your account has been created successfully.</p>
+            
+            <div class="credentials">
+                <p><strong>Username:</strong> <span id="generatedUsername"></span></p>
+                <p><strong>Account Type:</strong> <span id="accountType"></span></p>
+                <p id="institutionInfo" style="display: none;"><strong>Institution:</strong> <span id="institutionName"></span></p>
+            </div>
+            
+            <p>You can now log in to your dashboard and access all safety features.</p>
+            
+            <button class="close-btn" onclick="closeModal()">Continue to Login</button>
+        </div>
+    </div>
+
+    <footer>
+        <div class="container">
+            <div class="footer-content">
+                <div class="footer-section">
+                    <h3>Quick Links</h3>
+                    <ul>
+                        <li><a href="index.html">Home</a></li>
+                        <li><a href="about.html">About Us</a></li>
+                        <li><a href="features.html">Features</a></li>
+                        <li><a href="contact.html">Contact</a></li>
+                    </ul>
+                </div>
+                <div class="footer-section">
+                    <h3>Legal</h3>
+                    <ul>
+                        <li><a href="#">Terms of Service</a></li>
+                        <li><a href="#">Privacy Policy</a></li>
+                        <li><a href="#">Safety Guidelines</a></li>
+                    </ul>
+                </div>
+                <div class="footer-section">
+                    <h3>Contact Us</h3>
+                    <ul>
+                        <li><i class="fas fa-envelope"></i> support@medinfohub.com</li>
+                        <li><i class="fas fa-phone"></i> +1 (234) 567-8900</li>
+                        <li><i class="fas fa-map-marker-alt"></i> 123 Safety Avenue, Secure City</li>
+                    </ul>
+                </div>
+            </div>
+            <div class="copyright">
+                <p>&copy; 2023 MedInfo Hub. All rights reserved.</p>
+            </div>
+        </div>
+    </footer>
+
+    <script>
+        document.addEventListener('DOMContentLoaded', function() {
+            const userTypeButtons = document.querySelectorAll('.user-type-btn');
+            const studentFields = document.querySelector('.student-fields');
+            const individualFields = document.querySelector('.individual-fields');
+            const institutionInfo = document.querySelector('.institution-info');
+            const passwordInput = document.getElementById('password');
+            const passwordStrength = document.getElementById('passwordStrength');
+            const confirmPasswordInput = document.getElementById('confirmPassword');
+            let currentUserType = 'individual';
+            
+            // User type selection
+            userTypeButtons.forEach(button => {
+                button.addEventListener('click', function() {
+                    userTypeButtons.forEach(btn => btn.classList.remove('active'));
+                    this.classList.add('active');
+                    
+                    currentUserType = this.getAttribute('data-type');
+                    
+                    // Show/hide relevant fields
+                    if (currentUserType === 'student') {
+                        studentFields.style.display = 'block';
+                        individualFields.style.display = 'none';
+                        institutionInfo.style.display = 'block';
+                    } else {
+                        studentFields.style.display = 'none';
+                        individualFields.style.display = 'block';
+                        institutionInfo.style.display = 'none';
+                    }
+                });
+            });
+            
+            // Password strength indicator
+            passwordInput.addEventListener('input', function() {
+                const password = this.value;
+                let strength = 0;
+                
+                if (password.length >= 8) strength++;
+                if (/[a-z]/.test(password)) strength++;
+                if (/[A-Z]/.test(password)) strength++;
+                if (/[0-9]/.test(password)) strength++;
+                if (/[^a-zA-Z0-9]/.test(password)) strength++;
+                
+                passwordStrength.className = 'password-strength';
+                if (strength <= 2) {
+                    passwordStrength.classList.add('weak');
+                } else if (strength <= 4) {
+                    passwordStrength.classList.add('medium');
+                } else {
+                    passwordStrength.classList.add('strong');
+                }
+            });
+            
+            // Form submission
+            document.getElementById('registrationForm').addEventListener('submit', function(e) {
+                e.preventDefault();
+                
+                // Form validation
+                const password = document.getElementById('password').value;
+                const confirmPassword = document.getElementById('confirmPassword').value;
+                const terms = document.getElementById('terms').checked;
+                
+                if (password !== confirmPassword) {
+                    alert('Passwords do not match!');
+                    return;
+                }
+                
+                if (!terms) {
+                    alert('You must agree to the Terms of Service and Privacy Policy');
+                    return;
+                }
+                
+                // Additional validation for student registration
+                if (currentUserType === 'student') {
+                    const institutionId = document.getElementById('institutionId').value;
+                    const studentId = document.getElementById('studentId').value;
+                    
+                    if (!institutionId || !studentId) {
+                        alert('Please fill in all required student fields');
+                        return;
+                    }
+                }
+                
+                // In a real application, this would be sent to your Flask backend
+                // For demonstration, we'll simulate a successful registration
+                
+                // Generate credentials (in real app, this would be done server-side)
+                const username = document.getElementById('username').value;
+                const firstName = document.getElementById('firstName').value;
+                const lastName = document.getElementById('lastName').value;
+                const email = document.getElementById('email').value;
+                
+                // Display the generated credentials
+                document.getElementById('generatedUsername').textContent = username;
+                document.getElementById('accountType').textContent = currentUserType === 'student' ? 'Student' : 'Individual';
+                
+                if (currentUserType === 'student') {
+                    const institutionId = document.getElementById('institutionId').value;
+                    document.getElementById('institutionName').textContent = institutionId + ' Institution';
+                    document.getElementById('institutionInfo').style.display = 'block';
+                } else {
+                    document.getElementById('institutionInfo').style.display = 'none';
+                }
+                
+                // Show success modal
+                document.getElementById('successModal').style.display = 'flex';
+                
+                // In a real application, you would send the form data to your Flask backend here
+                /*
+                const formData = new FormData(this);
+                formData.append('userType', currentUserType);
+                
+                fetch('/register/user', {
+                    method: 'POST',
+                    body: formData
+                })
+                .then(response => response.json())
+                .then(data => {
+                    if (data.success) {
+                        // Show success message with credentials
+                        document.getElementById('generatedUsername').textContent = data.username;
+                        document.getElementById('accountType').textContent = data.user_type;
+                        
+                        if (data.user_type === 'student') {
+                            document.getElementById('institutionName').textContent = data.institution_name;
+                            document.getElementById('institutionInfo').style.display = 'block';
+                        } else {
+                            document.getElementById('institutionInfo').style.display = 'none';
+                        }
+                        
+                        document.getElementById('successModal').style.display = 'flex';
+                    } else {
+                        alert('Registration failed: ' + data.message);
+                    }
+                })
+                .catch(error => {
+                    console.error('Error:', error);
+                    alert('Registration failed. Please try again.');
+                });
+                */
+            });
+            
+            // Auto-generate username based on name and user type
+            const firstNameInput = document.getElementById('firstName');
+            const lastNameInput = document.getElementById('lastName');
+            const studentIdInput = document.getElementById('studentId');
+            const usernameInput = document.getElementById('username');
+            
+            function generateUsername() {
+                const firstName = firstNameInput.value.toLowerCase();
+                const lastName = lastNameInput.value.toLowerCase();
+                const studentId = studentIdInput.value;
+                
+                if (firstName && lastName) {
+                    let username;
+                    
+                    if (currentUserType === 'student' && studentId) {
+                        // Student username: first initial + last name + last 3 digits of student ID
+                        username = firstName.charAt(0) + lastName + studentId.slice(-3);
+                    } else {
+                        // Individual username: first initial + last name + random number
+                        const randomNum = Math.floor(100 + Math.random() * 900);
+                        username = firstName.charAt(0) + lastName + randomNum;
+                    }
+                    
+                    usernameInput.value = username;
+                }
+            }
+            
+            firstNameInput.addEventListener('blur', generateUsername);
+            lastNameInput.addEventListener('blur', generateUsername);
+            studentIdInput.addEventListener('blur', generateUsername);
+        });
+        
+        function closeModal() {
+            document.getElementById('successModal').style.display = 'none';
+            // Redirect to login page in real application
+            // window.location.href = 'login.html';
+        }
+    </script>
+</body>
+</html>

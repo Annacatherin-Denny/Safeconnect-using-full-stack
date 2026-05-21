@@ -1,0 +1,779 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>SafeConnect - Empowering Women's Safety</title>
+  <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css">
+  <style>
+    /* ====== GLOBAL STYLES ====== */
+    body {
+      font-family: "Segoe UI", Arial, sans-serif;
+      background: #f4f6f9;
+      margin: 0;
+      padding: 0;
+      color: #333;
+      line-height: 1.6;
+    }
+
+    a { color: inherit; text-decoration: none; }
+    ul { list-style: none; padding: 0; margin: 0; }
+
+    /* ====== HEADER ====== */
+    header {
+      background: linear-gradient(90deg, #6a11cb, #2575fc);
+      color: #fff;
+      padding: 20px 0px;
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      position: fixed;
+      top: 0;
+      width: 100%;
+      z-index: 1000;
+      box-shadow: 0 2px 10px rgba(0,0,0,0.1);
+    }
+    .logo {
+      font-size: 24px;
+      font-weight: 700;
+      display: flex;
+      align-items: center;
+      gap: 10px;
+    }
+    nav ul {
+      display: flex;
+      gap: 20px;
+    }
+    nav a {
+      color: white;
+      font-weight: 500;
+      transition: opacity 0.3s;
+      padding: 8px 16px;
+      border-radius: 20px;
+    }
+    nav a:hover {
+      background: rgba(255,255,255,0.1);
+      opacity: 0.9;
+    }
+    .auth-buttons button {
+      background: white;
+      color: #6a11cb;
+      border: none;
+      border-radius: 10px;
+      padding: 8px 10px;
+      font-weight: 600;
+      cursor: pointer;
+      margin-left: 30px;
+      transition: all 0.3s;
+    }
+    .auth-buttons button:hover {
+      background: #f0f0f0;
+      transform: translateY(2px);
+    }
+
+    /* ====== CONTAINER ====== */
+    .container {
+      max-width: 1200px;
+      margin: 0 auto;
+      padding: 40px 20px;
+      margin-top: 80px;
+    }
+
+    /* ====== HERO ====== */
+    .hero {
+      background: #fff;
+      border-radius: 15px;
+      padding: 80px 30px;
+      text-align: center;
+      box-shadow: 0 5px 20px rgba(0,0,0,0.1);
+      margin-bottom: 60px;
+      position: relative;
+      overflow: hidden;
+    }
+    .hero::before {
+      content: '';
+      position: absolute;
+      top: 0;
+      left: 0;
+      right: 0;
+      height: 5px;
+      background: linear-gradient(90deg, #6a11cb, #2575fc);
+    }
+    .hero h1 {
+      font-size: 3rem;
+      color: #6a11cb;
+      margin-bottom: 20px;
+      font-weight: 700;
+    }
+    .hero p {
+      color: #555;
+      font-size: 1.2rem;
+      margin-bottom: 30px;
+      max-width: 800px;
+      margin-left: auto;
+      margin-right: auto;
+    }
+    .btn-primary {
+      background: linear-gradient(90deg, #6a11cb, #2575fc);
+      border: none;
+      color: #fff;
+      padding: 15px 35px;
+      border-radius: 30px;
+      font-size: 1.1rem;
+      cursor: pointer;
+      transition: all 0.3s;
+      font-weight: 600;
+      box-shadow: 0 5px 15px rgba(106, 17, 203, 0.3);
+    }
+    .btn-primary:hover {
+      transform: translateY(-3px);
+      box-shadow: 0 8px 25px rgba(106, 17, 203, 0.4);
+    }
+
+    /* ====== STATISTICS ====== */
+    .stats {
+      display: grid;
+      grid-template-columns: repeat(auto-fit, minmax(200px, 1fr));
+      gap: 25px;
+      margin-bottom: 60px;
+    }
+    .stat-card {
+      background: white;
+      border-radius: 15px;
+      text-align: center;
+      padding: 30px;
+      box-shadow: 0 5px 15px rgba(0,0,0,0.1);
+      transition: transform 0.3s;
+      border-top: 4px solid #6a11cb;
+    }
+    .stat-card:hover {
+      transform: translateY(-5px);
+    }
+    .stat-number {
+      font-size: 2.5rem;
+      color: #6a11cb;
+      font-weight: 700;
+      margin-bottom: 10px;
+    }
+    .stat-label {
+      color: #666;
+      font-weight: 500;
+    }
+
+    /* ====== FEATURES ====== */
+    .features {
+      display: grid;
+      grid-template-columns: repeat(auto-fit, minmax(300px, 1fr));
+      gap: 30px;
+      margin-bottom: 80px;
+    }
+    .feature-card {
+      background: #fff;
+      border-radius: 15px;
+      box-shadow: 0 5px 20px rgba(0,0,0,0.1);
+      padding: 40px 30px;
+      text-align: center;
+      transition: all 0.3s;
+      border-top: 4px solid #2575fc;
+    }
+    .feature-card:hover {
+      transform: translateY(-10px);
+      box-shadow: 0 15px 35px rgba(0,0,0,0.15);
+    }
+    .feature-icon {
+      font-size: 50px;
+      color: #2575fc;
+      margin-bottom: 20px;
+      background: linear-gradient(135deg, #6a11cb, #2575fc);
+      -webkit-background-clip: text;
+      -webkit-text-fill-color: transparent;
+    }
+    .feature-card h3 {
+      color: #6a11cb;
+      margin-bottom: 15px;
+      font-size: 1.4rem;
+    }
+    .feature-card p {
+      color: #666;
+      line-height: 1.6;
+    }
+
+    /* ====== HOW IT WORKS ====== */
+    .how-it-works {
+      background: white;
+      border-radius: 15px;
+      padding: 60px 40px;
+      box-shadow: 0 5px 20px rgba(0,0,0,0.1);
+      margin-bottom: 60px;
+      text-align: center;
+    }
+    .how-it-works h2 {
+      color: #6a11cb;
+      margin-bottom: 40px;
+      font-size: 2.2rem;
+    }
+    .steps {
+      display: grid;
+      grid-template-columns: repeat(auto-fit, minmax(250px, 1fr));
+      gap: 30px;
+    }
+    .step {
+      text-align: center;
+      padding: 30px;
+    }
+    .step-number {
+      width: 60px;
+      height: 60px;
+      background: linear-gradient(135deg, #6a11cb, #2575fc);
+      color: white;
+      border-radius: 50%;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      font-size: 1.5rem;
+      font-weight: 700;
+      margin: 0 auto 20px;
+    }
+    .step h3 {
+      color: #6a11cb;
+      margin-bottom: 15px;
+    }
+
+    /* ====== TESTIMONIALS ====== */
+    .testimonials {
+      background: linear-gradient(135deg, #6a11cb, #2575fc);
+      color: white;
+      padding: 60px 40px;
+      border-radius: 15px;
+      margin-bottom: 60px;
+      text-align: center;
+    }
+    .testimonials h2 {
+      margin-bottom: 40px;
+      font-size: 2.2rem;
+    }
+    .testimonial-grid {
+      display: grid;
+      grid-template-columns: repeat(auto-fit, minmax(300px, 1fr));
+      gap: 30px;
+    }
+    .testimonial {
+      background: rgba(255,255,255,0.1);
+      padding: 30px;
+      border-radius: 15px;
+      text-align: left;
+      backdrop-filter: blur(10px);
+    }
+    .testimonial-text {
+      font-style: italic;
+      margin-bottom: 20px;
+      line-height: 1.6;
+    }
+    .testimonial-author {
+      font-weight: 600;
+    }
+
+    /* ====== AUTH FORMS ====== */
+    .auth-forms {
+      display: grid;
+      grid-template-columns: 1fr 1fr;
+      gap: 40px;
+      margin-bottom: 80px;
+    }
+    .form-container {
+      background: white;
+      border-radius: 15px;
+      box-shadow: 0 5px 20px rgba(0,0,0,0.1);
+      padding: 40px;
+      transition: transform 0.3s;
+    }
+    .form-container:hover {
+      transform: translateY(-5px);
+    }
+    .form-container h2 {
+      color: #6a11cb;
+      text-align: center;
+      margin-bottom: 30px;
+      font-size: 1.6rem;
+    }
+    .form-group {
+      margin-bottom: 25px;
+    }
+    .form-group label {
+      font-weight: 600;
+      display: block;
+      margin-bottom: 8px;
+      color: #555;
+    }
+    .form-group input {
+      width: 100%;
+      padding: 12px 15px;
+      border-radius: 8px;
+      border: 2px solid #e1e5ee;
+      font-size: 1rem;
+      transition: border-color 0.3s;
+    }
+    .form-group input:focus {
+      border-color: #2575fc;
+      outline: none;
+      box-shadow: 0 0 0 3px rgba(37, 117, 252, 0.1);
+    }
+    .alert {
+      padding: 12px 15px;
+      border-radius: 8px;
+      margin-bottom: 20px;
+      font-weight: 500;
+    }
+    .alert-danger {
+      background: #f8d7da;
+      color: #721c24;
+      border-left: 4px solid #f5c6cb;
+    }
+    .btn-safety {
+      background: #28a745;
+      border: none;
+      color: white;
+      padding: 15px 35px;
+      border-radius: 30px;
+      font-weight: 600;
+      cursor: pointer;
+      transition: all 0.3s;
+      font-size: 1rem;
+      box-shadow: 0 5px 15px rgba(40, 167, 69, 0.3);
+      width: 100%;
+    }
+    .btn-safety:hover {
+      transform: translateY(-3px);
+      box-shadow: 0 8px 25px rgba(40, 167, 69, 0.4);
+    }
+    .form-footer {
+      text-align: center;
+      margin-top: 20px;
+    }
+    .form-footer a {
+      color: #2575fc;
+      font-weight: 500;
+    }
+    .form-footer a:hover {
+      text-decoration: underline;
+    }
+
+    /* ====== EMERGENCY SECTION ====== */
+    .emergency-section {
+      background: linear-gradient(135deg, #dc3545, #ff5f6d);
+      color: white;
+      padding: 70px 40px;
+      border-radius: 15px;
+      text-align: center;
+      box-shadow: 0 8px 30px rgba(220, 53, 69, 0.3);
+      margin-bottom: 80px;
+      position: relative;
+      overflow: hidden;
+    }
+    .emergency-section::before {
+      content: '';
+      position: absolute;
+      top: 0;
+      left: 0;
+      right: 0;
+      bottom: 0;
+      background: url('data:image/svg+xml,<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 100 100"><defs><pattern id="grain" width="100" height="100" patternUnits="userSpaceOnUse"><circle cx="50" cy="50" r="1" fill="rgba(255,255,255,0.1)"/></pattern></defs><rect width="100" height="100" fill="url(%23grain)"/></svg>');
+      animation: pulse 2s infinite;
+    }
+    .emergency-section h2 {
+      font-size: 2.5rem;
+      margin-bottom: 20px;
+      position: relative;
+    }
+    .emergency-section p {
+      font-size: 1.2rem;
+      margin-bottom: 30px;
+      max-width: 600px;
+      margin-left: auto;
+      margin-right: auto;
+      position: relative;
+    }
+    .emergency-btn {
+      background: white;
+      color: #dc3545;
+      border: none;
+      border-radius: 30px;
+      padding: 18px 40px;
+      font-size: 1.2rem;
+      font-weight: 700;
+      cursor: pointer;
+      transition: all 0.3s;
+      position: relative;
+      box-shadow: 0 5px 20px rgba(255,255,255,0.3);
+      animation: pulse-emergency 2s infinite;
+    }
+    @keyframes pulse-emergency {
+      0%, 100% { transform: scale(1); }
+      50% { transform: scale(1.05); }
+    }
+    .emergency-btn:hover {
+      background: #f8f9fa;
+      transform: translateY(-3px);
+      box-shadow: 0 8px 30px rgba(255,255,255,0.4);
+    }
+
+    /* ====== PARTNERS ====== */
+    .partners {
+      background: white;
+      border-radius: 15px;
+      padding: 50px 40px;
+      box-shadow: 0 5px 20px rgba(0,0,0,0.1);
+      margin-bottom: 60px;
+      text-align: center;
+    }
+    .partners h2 {
+      color: #6a11cb;
+      margin-bottom: 40px;
+      font-size: 2rem;
+    }
+    .partner-logos {
+      display: flex;
+      justify-content: center;
+      align-items: center;
+      gap: 40px;
+      flex-wrap: wrap;
+    }
+    .partner-logo {
+      font-size: 2rem;
+      color: #6a11cb;
+      opacity: 0.7;
+      transition: opacity 0.3s;
+    }
+    .partner-logo:hover {
+      opacity: 1;
+    }
+
+    /* ====== FOOTER ====== */
+    footer {
+      background: #222;
+      color: white;
+      padding: 60px 20px 30px;
+    }
+    .footer-content {
+      display: grid;
+      grid-template-columns: repeat(auto-fit, minmax(250px, 1fr));
+      gap: 40px;
+      max-width: 1200px;
+      margin: 0 auto;
+    }
+    .footer-section h3 {
+      color: #6a11cb;
+      margin-bottom: 20px;
+      font-size: 1.3rem;
+    }
+    .footer-section ul li {
+      margin-bottom: 12px;
+    }
+    .footer-section a {
+      color: #ccc;
+      transition: color 0.3s;
+      display: flex;
+      align-items: center;
+      gap: 10px;
+    }
+    .footer-section a:hover {
+      color: white;
+      transform: translateX(5px);
+    }
+    .copyright {
+      text-align: center;
+      margin-top: 50px;
+      color: #aaa;
+      border-top: 1px solid #333;
+      padding-top: 30px;
+      font-size: 0.9rem;
+      max-width: 1200px;
+      margin-left: auto;
+      margin-right: auto;
+    }
+
+    /* ====== RESPONSIVE ====== */
+    @media (max-width: 768px) {
+      .auth-forms { grid-template-columns: 1fr; }
+      .hero h1 { font-size: 2.2rem; }
+      .hero { padding: 50px 20px; }
+      .container { margin-top: 70px; }
+      header { padding: 12px 20px; }
+      nav ul { gap: 10px; }
+      .auth-buttons { display: none; }
+    }
+
+    /* ====== MODAL ====== */
+    .modal {
+      display: none;
+      position: fixed;
+      top: 0;
+      left: 0;
+      width: 100%;
+      height: 100%;
+      background: rgba(0,0,0,0.8);
+      z-index: 2000;
+      align-items: center;
+      justify-content: center;
+    }
+    .modal-content {
+      background: white;
+      padding: 40px;
+      border-radius: 15px;
+      max-width: 500px;
+      width: 90%;
+      text-align: center;
+      box-shadow: 0 20px 50px rgba(0,0,0,0.3);
+    }
+    .modal h2 {
+      color: #6a11cb;
+      margin-bottom: 20px;
+    }
+    .modal-buttons {
+      display: flex;
+      gap: 15px;
+      justify-content: center;
+      margin-top: 30px;
+    }
+  </style>
+</head>
+<body>
+
+  <!-- ====== HEADER ====== -->
+  <header>
+    <div class="logo"><i class="fas fa-shield-alt"></i> SafeConnect</div>
+    <nav>
+      <ul>
+        <li><a href="{{ url_for('index') }}">Home</a></li>
+        <li><a href="{{ url_for('about') }}">About</a></li>
+        <li><a href="{{ url_for('features') }}">Features</a></li>
+        <li><a href="{{ url_for('contact') }}">Contact</a></li>
+      </ul>
+    </nav>
+    <div class="auth-buttons">
+      <button onclick="scrollToAuth()"><i class="fas fa-sign-in-alt"></i> Login</button>
+      <button onclick="scrollToAuth()"><i class="fas fa-user-plus"></i> Register</button>
+    </div>
+  </header>
+
+  <div class="container">
+
+    <!-- ====== HERO SECTION ====== -->
+    <section class="hero">
+      <h1>Empowering Women Through Technology</h1>
+      <p>SafeConnect is your trusted digital guardian, providing real-time protection, instant emergency response, and a supportive community for women's safety on campus and beyond.</p>
+      <button class="btn-primary" onclick="showGetProtectedModal()"><i class="fas fa-shield-check"></i> Get Protected Now</button>
+    </section>
+
+
+    <!-- ====== FEATURES ====== -->
+    <section class="features">
+      <div class="feature-card">
+        <div class="feature-icon"><i class="fas fa-user-shield"></i></div>
+        <h3>Smart Protection</h3>
+        <p>AI-powered risk assessment and real-time threat detection to keep you safe wherever you go with instant alerts and safety recommendations.</p>
+      </div>
+      <div class="feature-card">
+        <div class="feature-icon"><i class="fas fa-network-wired"></i></div>
+        <h3>Campus Safety Network</h3>
+        <p>Seamless integration with educational institutions for comprehensive campus security monitoring and coordinated emergency response.</p>
+      </div>
+      <div class="feature-card">
+        <div class="feature-icon"><i class="fas fa-map-marked-alt"></i></div>
+        <h3>Live Guardian Tracking</h3>
+        <p>Advanced GPS tracking with safe route planning, location sharing with trusted contacts, and real-time movement monitoring.</p>
+      </div>
+    </section>
+
+    <!-- ====== HOW IT WORKS ====== -->
+    <section class="how-it-works">
+      <h2>How SafeConnect Works</h2>
+      <div class="steps">
+        <div class="step">
+          <div class="step-number">1</div>
+          <h3>Register & Setup</h3>
+          <p>Create your profile, add emergency contacts, and set up your safety preferences in minutes.</p>
+        </div>
+        <div class="step">
+          <div class="step-number">2</div>
+          <h3>Stay Connected</h3>
+          <p>Use the app daily for safe route planning, check-ins, and real-time location sharing with trusted contacts.</p>
+        </div>
+        <div class="step">
+          <div class="step-number">3</div>
+          <h3>Emergency Response</h3>
+          <p>One-tap emergency alert instantly notifies campus security and your emergency contacts with your precise location.</p>
+        </div>
+        <div class="step">
+      </div>
+      </div>
+    </section>
+
+
+    <!-- ====== AUTH FORMS ====== -->
+    <section class="auth-forms" id="authSection">
+      <div class="form-container">
+        <h2><i class="fas fa-user-graduate"></i> Student Access</h2>
+        {% if error %}
+        <div class="alert alert-danger">{{ error }}</div>
+        {% endif %}
+        <form action="/student/login" method="POST">
+          <div class="form-group">
+            <label for="student-username">Student ID</label>
+            <input type="text" id="student-username" name="username" placeholder="Enter your student ID" required>
+          </div>
+          <div class="form-group">
+            <label for="student-password">Password</label>
+            <input type="password" id="student-password" name="password" placeholder="Enter your password" required>
+          </div>
+          <button type="submit" class="btn-primary" style="width:100%;"><i class="fas fa-lock-open"></i> Access Student Portal</button>
+        </form>
+        <div class="form-footer">
+          <p>Need help? <a href="#">Contact Support</a></p>
+        </div>
+      </div>
+
+      <div class="form-container">
+        <h2><i class="fas fa-university"></i> Institution Portal</h2>
+        {% if admin_error %}
+        <div class="alert alert-danger">{{ admin_error }}</div>
+        {% endif %}
+        <form action="/admin/login" method="POST">
+          <div class="form-group">
+            <label for="admin-email">Administrator Email</label>
+            <input type="email" id="admin-email" name="email" placeholder="admin@institution.edu" required>
+          </div>
+          <div class="form-group">
+            <label for="admin-password">Security Key</label>
+            <input type="password" id="admin-password" name="password" placeholder="Enter security key" required>
+          </div>
+          <button type="submit" class="btn-safety" style="width:100%;"><i class="fas fa-shield-alt"></i> Access Admin Dashboard</button>
+        </form>
+        <div class="form-footer">
+          <p>New institution? <a href="{{ url_for('institution_register_page') }}">Register Here</a></p>
+        </div>
+      </div>
+    </section>
+
+    <!-- ====== PARTNERS ====== -->
+    <section class="partners">
+      <h2>Trusted By Leading Institutions</h2>
+      <div class="partner-logos">
+        <div class="partner-logo"><i class="fas fa-university"></i></div>
+        <div class="partner-logo"><i class="fas fa-graduation-cap"></i></div>
+        <div class="partner-logo"><i class="fas fa-school"></i></div>
+        <div class="partner-logo"><i class="fas fa-book-open"></i></div>
+        <div class="partner-logo"><i class="fas fa-landmark"></i></div>
+      </div>
+    </section>
+
+    <!-- ====== EMERGENCY SECTION ====== -->
+    <section class="emergency-section">
+      <h2>Immediate Emergency Response</h2>
+      <p>Our rapid response team is ready 24/7 to provide immediate assistance and coordinate with local authorities and campus security.</p>
+      <button class="emergency-btn" onclick="activateEmergency()"><i class="fas fa-bell"></i> ACTIVATE EMERGENCY PROTOCOL</button>
+    </section>
+  </div>
+
+  <!-- ====== GET PROTECTED MODAL ====== -->
+  <div class="modal" id="getProtectedModal">
+    <div class="modal-content">
+      <h2>Get Protected with SafeConnect</h2>
+      <p>Choose how you'd like to get started with SafeConnect:</p>
+      <div class="modal-buttons">
+        <button class="btn-primary" onclick="scrollToAuth()">Student Registration</button>
+        <button class="btn-safety" onclick="window.location.href='{{ url_for('institution_register_page') }}'">Institution Registration</button>
+      </div>
+      <p style="margin-top: 20px; font-size: 0.9rem; color: #666;">
+        Already have an account? <a href="#" onclick="scrollToAuth()">Login here</a>
+      </p>
+    </div>
+  </div>
+
+  <!-- ====== FOOTER ====== -->
+  <footer>
+    <div class="footer-content">
+      <div class="footer-section">
+        <h3>SafeConnect</h3>
+        <ul>
+          <li><a href="#"><i class="fas fa-arrow-right"></i> Our Mission</a></li>
+          <li><a href="#"><i class="fas fa-arrow-right"></i> Success Stories</a></li>
+          <li><a href="#"><i class="fas fa-arrow-right"></i> Press & Media</a></li>
+          <li><a href="#"><i class="fas fa-arrow-right"></i> Careers</a></li>
+        </ul>
+      </div>
+      <div class="footer-section">
+        <h3>Safety Resources</h3>
+        <ul>
+          <li><a href="#"><i class="fas fa-arrow-right"></i> Safety Guidelines</a></li>
+          <li><a href="#"><i class="fas fa-arrow-right"></i> Emergency Protocols</a></li>
+          <li><a href="#"><i class="fas fa-arrow-right"></i> Self-Defense Tips</a></li>
+          <li><a href="#"><i class="fas fa-arrow-right"></i> Community Support</a></li>
+        </ul>
+      </div>
+      <div class="footer-section">
+        <h3>Connect With Us</h3>
+        <ul>
+          <li><a href="#"><i class="fas fa-envelope"></i> safety@safeconnect.com</a></li>
+          <li><a href="#"><i class="fas fa-phone"></i> Emergency: +91-9048264353</a></li>
+          <li><a href="#"><i class="fas fa-map-marker-alt"></i> Security Hub, Tech Park</a></li>
+          <li><a href="#"><i class="fas fa-clock"></i> 24/7 Support Available</a></li>
+        </ul>
+      </div>
+    </div>
+    <div class="copyright">
+      &copy; 2025 SafeConnect. Empowering women through innovative safety solutions.
+    </div>
+  </footer>
+
+  <script>
+    function activateEmergency() {
+      if (confirm('Are you sure you want to activate emergency protocol? This will notify authorities and your emergency contacts.')) {
+        if (navigator.geolocation) {
+          navigator.geolocation.getCurrentPosition(function(position) {
+            alert('Emergency alert activated! Your location has been shared with emergency services.\n\nCoordinates: ' +
+                  position.coords.latitude + ', ' + position.coords.longitude);
+          }, function(error) {
+            alert('Emergency alert activated! Authorities have been notified.');
+          });
+        } else {
+          alert('Emergency alert activated! Authorities have been notified.');
+        }
+      }
+    }
+
+    function showGetProtectedModal() {
+      document.getElementById('getProtectedModal').style.display = 'flex';
+    }
+
+    function scrollToAuth() {
+      document.getElementById('authSection').scrollIntoView({
+        behavior: 'smooth'
+      });
+      document.getElementById('getProtectedModal').style.display = 'none';
+    }
+
+    // Close modal when clicking outside
+    document.addEventListener('DOMContentLoaded', function() {
+      const modal = document.getElementById('getProtectedModal');
+      modal.addEventListener('click', function(e) {
+        if (e.target === modal) {
+          modal.style.display = 'none';
+        }
+      });
+
+      // Add scroll effect for header
+      window.addEventListener('scroll', function() {
+        const header = document.querySelector('header');
+        if (window.scrollY > 100) {
+          header.style.background = 'rgba(106, 17, 203, 0.95)';
+          header.style.backdropFilter = 'blur(10px)';
+        } else {
+          header.style.background = 'linear-gradient(90deg, #6a11cb, #2575fc)';
+          header.style.backdropFilter = 'none';
+        }
+      });
+    });
+  </script>
+</body>
+</html>

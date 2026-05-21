@@ -1,0 +1,1041 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>MedInfo Hub - Institution Student Management</title>
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css">
+    <style>
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+            font-family: 'Segoe UI', Tahoma, Geneva, Verdana, sans-serif;
+        }
+
+        :root {
+            --primary: #6a11cb;
+            --secondary: #2575fc;
+            --accent: #ff4d94;
+            --light: #f8f9fa;
+            --dark: #212529;
+            --success: #28a745;
+            --warning: #ffc107;
+            --danger: #dc3545;
+            --gray: #6c757d;
+        }
+
+        body {
+            background: linear-gradient(135deg, #f5f7fa 0%, #c3cfe2 100%);
+            min-height: 100vh;
+            color: var(--dark);
+        }
+
+        .container {
+            max-width: 1200px;
+            margin: 0 auto;
+            padding: 20px;
+        }
+
+        header {
+            background: linear-gradient(to right, var(--primary), var(--secondary));
+            color: white;
+            padding: 15px 0;
+            box-shadow: 0 4px 12px rgba(0, 0, 0, 0.1);
+        }
+
+        .header-content {
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+        }
+
+        .logo {
+            display: flex;
+            align-items: center;
+            gap: 10px;
+            font-size: 24px;
+            font-weight: 700;
+        }
+
+        .logo i {
+            color: var(--accent);
+        }
+
+        .user-info {
+            display: flex;
+            align-items: center;
+            gap: 15px;
+        }
+
+        .user-info span {
+            font-weight: 500;
+        }
+
+        .btn {
+            padding: 10px 20px;
+            border-radius: 50px;
+            border: none;
+            font-weight: 600;
+            cursor: pointer;
+            transition: all 0.3s ease;
+            display: inline-flex;
+            align-items: center;
+            gap: 8px;
+        }
+
+        .btn-primary {
+            background: var(--accent);
+            color: white;
+        }
+
+        .btn-outline {
+            background: transparent;
+            border: 2px solid white;
+            color: white;
+        }
+
+        .btn-success {
+            background: var(--success);
+            color: white;
+        }
+
+        .btn-warning {
+            background: var(--warning);
+            color: var(--dark);
+        }
+
+        .btn-danger {
+            background: var(--danger);
+            color: white;
+        }
+
+        .btn:hover {
+            transform: translateY(-2px);
+            box-shadow: 0 4px 8px rgba(0, 0, 0, 0.2);
+        }
+
+        .dashboard {
+            display: grid;
+            grid-template-columns: 250px 1fr;
+            gap: 20px;
+            margin: 30px 0;
+        }
+
+        .sidebar {
+            background: white;
+            border-radius: 10px;
+            padding: 20px;
+            box-shadow: 0 10px 20px rgba(0, 0, 0, 0.1);
+            height: fit-content;
+        }
+
+        .sidebar h3 {
+            margin-bottom: 20px;
+            color: var(--primary);
+            text-align: center;
+        }
+
+        .sidebar ul {
+            list-style: none;
+        }
+
+        .sidebar ul li {
+            margin-bottom: 10px;
+        }
+
+        .sidebar ul li a {
+            display: block;
+            padding: 10px;
+            border-radius: 5px;
+            color: var(--dark);
+            text-decoration: none;
+            transition: all 0.3s ease;
+        }
+
+        .sidebar ul li a:hover, .sidebar ul li a.active {
+            background: linear-gradient(to right, var(--primary), var(--secondary));
+            color: white;
+        }
+
+        .main-content {
+            background: white;
+            border-radius: 10px;
+            padding: 30px;
+            box-shadow: 0 10px 20px rgba(0, 0, 0, 0.1);
+        }
+
+        .dashboard-header {
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            margin-bottom: 30px;
+            padding-bottom: 15px;
+            border-bottom: 1px solid #eee;
+        }
+
+        .institution-info {
+            background: linear-gradient(135deg, rgba(106, 17, 203, 0.05) 0%, rgba(37, 117, 252, 0.05) 100%);
+            border-radius: 10px;
+            padding: 20px;
+            margin-bottom: 20px;
+            border-left: 4px solid var(--primary);
+        }
+
+        .institution-info h2 {
+            color: var(--primary);
+            margin-bottom: 10px;
+        }
+
+        .institution-details {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(200px, 1fr));
+            gap: 15px;
+            margin-top: 15px;
+        }
+
+        .detail-item {
+            display: flex;
+            flex-direction: column;
+        }
+
+        .detail-label {
+            font-weight: 600;
+            color: var(--gray);
+            font-size: 0.9rem;
+        }
+
+        .detail-value {
+            font-weight: 500;
+        }
+
+        .stats-cards {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(200px, 1fr));
+            gap: 20px;
+            margin-bottom: 30px;
+        }
+
+        .stat-card {
+            background: var(--light);
+            border-radius: 10px;
+            padding: 20px;
+            text-align: center;
+            transition: transform 0.3s ease;
+        }
+
+        .stat-card:hover {
+            transform: translateY(-5px);
+        }
+
+        .stat-icon {
+            font-size: 30px;
+            margin-bottom: 10px;
+        }
+
+        .stat-number {
+            font-size: 2rem;
+            font-weight: 700;
+            margin-bottom: 5px;
+        }
+
+        .stat-text {
+            color: var(--gray);
+            font-size: 0.9rem;
+        }
+
+        .card {
+            background: white;
+            border-radius: 10px;
+            padding: 20px;
+            box-shadow: 0 5px 15px rgba(0, 0, 0, 0.1);
+            margin-bottom: 20px;
+        }
+
+        .card-header {
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            margin-bottom: 15px;
+            padding-bottom: 10px;
+            border-bottom: 1px solid #eee;
+        }
+
+        .card-title {
+            font-size: 1.2rem;
+            font-weight: 600;
+            color: var(--primary);
+        }
+
+        .action-buttons {
+            display: flex;
+            gap: 10px;
+        }
+
+        .btn-sm {
+            padding: 5px 10px;
+            font-size: 0.9rem;
+        }
+
+        .table-container {
+            overflow-x: auto;
+        }
+
+        table {
+            width: 100%;
+            border-collapse: collapse;
+        }
+
+        th, td {
+            padding: 12px 15px;
+            text-align: left;
+            border-bottom: 1px solid #eee;
+        }
+
+        th {
+            background: var(--light);
+            font-weight: 600;
+            color: var(--primary);
+        }
+
+        tr:hover {
+            background: rgba(106, 17, 203, 0.03);
+        }
+
+        .status-badge {
+            padding: 5px 10px;
+            border-radius: 20px;
+            font-size: 12px;
+            font-weight: 600;
+            display: inline-block;
+        }
+
+        .status-pending {
+            background: #fff3cd;
+            color: #856404;
+        }
+
+        .status-in-progress {
+            background: #cce5ff;
+            color: #004085;
+        }
+
+        .status-resolved {
+            background: #d4edda;
+            color: #155724;
+        }
+
+        .status-active {
+            background: #f8d7da;
+            color: #721c24;
+        }
+
+        .status-responded {
+            background: #d1ecf1;
+            color: #0c5460;
+        }
+
+        .tab-content {
+            display: none;
+        }
+
+        .tab-content.active {
+            display: block;
+        }
+
+        .search-filter {
+            display: flex;
+            gap: 15px;
+            margin-bottom: 20px;
+        }
+
+        .search-box {
+            flex: 1;
+        }
+
+        .search-box input {
+            width: 100%;
+            padding: 10px 15px;
+            border: 1px solid #ddd;
+            border-radius: 5px;
+        }
+
+        .filter-select {
+            min-width: 150px;
+        }
+
+        .filter-select select {
+            width: 100%;
+            padding: 10px 15px;
+            border: 1px solid #ddd;
+            border-radius: 5px;
+        }
+
+        footer {
+            background: var(--dark);
+            color: white;
+            padding: 40px 0;
+            margin-top: 50px;
+        }
+
+        .footer-content {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(250px, 1fr));
+            gap: 30px;
+        }
+
+        .footer-section h3 {
+            margin-bottom: 20px;
+            font-size: 1.2rem;
+        }
+
+        .footer-section ul {
+            list-style: none;
+        }
+
+        .footer-section ul li {
+            margin-bottom: 10px;
+        }
+
+        .footer-section a {
+            color: #ddd;
+            text-decoration: none;
+            transition: color 0.3s ease;
+        }
+
+        .footer-section a:hover {
+            color: white;
+        }
+
+        .copyright {
+            text-align: center;
+            margin-top: 30px;
+            padding-top: 20px;
+            border-top: 1px solid rgba(255, 255, 255, 0.1);
+        }
+
+        @media (max-width: 768px) {
+            .dashboard {
+                grid-template-columns: 1fr;
+            }
+
+            .stats-cards {
+                grid-template-columns: 1fr;
+            }
+
+            .search-filter {
+                flex-direction: column;
+            }
+
+            .institution-details {
+                grid-template-columns: 1fr;
+            }
+        }
+    </style>
+</head>
+<body>
+    <header>
+        <div class="container header-content">
+            <div class="logo">
+                <i class="fas fa-shield-alt"></i>
+                <span>MedInfo Hub</span>
+            </div>
+            <div class="user-info">
+                <span>Welcome, City University Admin</span>
+                <a href="/logout" class="btn btn-outline"><i class="fas fa-sign-out-alt"></i> Logout</a>
+            </div>
+        </div>
+    </header>
+
+    <div class="container">
+        <div class="dashboard">
+            <div class="sidebar">
+                <h3>Student Management</h3>
+                <ul>
+                    <li><a href="#" class="active" data-tab="overview">Dashboard Overview</a></li>
+                    <li><a href="#" data-tab="students">Student Accounts</a></li>
+                    <li><a href="#" data-tab="complaints">Complaints</a></li>
+                    <li><a href="#" data-tab="emergencies">Emergency Alerts</a></li>
+                    <li><a href="#" data-tab="credentials">Student Credentials</a></li>
+                </ul>
+            </div>
+
+            <div class="main-content">
+                <!-- Institution Info -->
+                <div class="institution-info">
+                    <h2>City University</h2>
+                    <p>Student Safety Management Dashboard</p>
+                    <div class="institution-details">
+                        <div class="detail-item">
+                            <span class="detail-label">Student Prefix</span>
+                            <span class="detail-value">CU2025</span>
+                        </div>
+                        <div class="detail-item">
+                            <span class="detail-label">Default Password</span>
+                            <span class="detail-value">safe@123</span>
+                        </div>
+                        <div class="detail-item">
+                            <span class="detail-label">Admin Contact</span>
+                            <span class="detail-value">admin@cityuniversity.edu</span>
+                        </div>
+                        <div class="detail-item">
+                            <span class="detail-label">Emergency Contact</span>
+                            <span class="detail-value">+1-555-123-4567</span>
+                        </div>
+                    </div>
+                </div>
+
+                <!-- Overview Tab -->
+                <div class="tab-content active" id="overview">
+                    <div class="dashboard-header">
+                        <h1>Student Safety Dashboard</h1>
+                        <span>Last updated: Just now</span>
+                    </div>
+
+                    <div class="stats-cards">
+                        <div class="stat-card">
+                            <div class="stat-icon" style="color: var(--primary);">
+                                <i class="fas fa-users"></i>
+                            </div>
+                            <div class="stat-number">142</div>
+                            <div class="stat-text">Registered Students</div>
+                        </div>
+
+                        <div class="stat-card">
+                            <div class="stat-icon" style="color: var(--warning);">
+                                <i class="fas fa-exclamation-circle"></i>
+                            </div>
+                            <div class="stat-number">5</div>
+                            <div class="stat-text">Pending Complaints</div>
+                        </div>
+
+                        <div class="stat-card">
+                            <div class="stat-icon" style="color: var(--danger);">
+                                <i class="fas fa-bell"></i>
+                            </div>
+                            <div class="stat-number">1</div>
+                            <div class="stat-text">Active Emergencies</div>
+                        </div>
+
+                        <div class="stat-card">
+                            <div class="stat-icon" style="color: var(--success);">
+                                <i class="fas fa-check-circle"></i>
+                            </div>
+                            <div class="stat-number">24</div>
+                            <div class="stat-text">Resolved Issues</div>
+                        </div>
+                    </div>
+
+                    <div class="card">
+                        <div class="card-header">
+                            <h3 class="card-title">Recent Student Registrations</h3>
+                            <a href="#" data-tab="students">View All</a>
+                        </div>
+                        <div class="table-container">
+                            <table>
+                                <thead>
+                                    <tr>
+                                        <th>Student ID</th>
+                                        <th>Name</th>
+                                        <th>Email</th>
+                                        <th>Department</th>
+                                        <th>Registration Date</th>
+                                    </tr>
+                                </thead>
+                                <tbody>
+                                    <tr>
+                                        <td>CU2025001</td>
+                                        <td>John Student</td>
+                                        <td>john.student@cityuniversity.edu</td>
+                                        <td>Computer Science</td>
+                                        <td>2025-01-15</td>
+                                    </tr>
+                                    <tr>
+                                        <td>CU2025002</td>
+                                        <td>Jane Smith</td>
+                                        <td>jane.smith@cityuniversity.edu</td>
+                                        <td>Engineering</td>
+                                        <td>2025-01-14</td>
+                                    </tr>
+                                    <tr>
+                                        <td>CU2025003</td>
+                                        <td>Michael Johnson</td>
+                                        <td>michael.j@cityuniversity.edu</td>
+                                        <td>Business</td>
+                                        <td>2025-01-10</td>
+                                    </tr>
+                                </tbody>
+                            </table>
+                        </div>
+                    </div>
+
+                    <div class="card">
+                        <div class="card-header">
+                            <h3 class="card-title">Recent Complaints</h3>
+                            <a href="#" data-tab="complaints">View All</a>
+                        </div>
+                        <div class="table-container">
+                            <table>
+                                <thead>
+                                    <tr>
+                                        <th>Student</th>
+                                        <th>Type</th>
+                                        <th>Description</th>
+                                        <th>Date</th>
+                                        <th>Status</th>
+                                    </tr>
+                                </thead>
+                                <tbody>
+                                    <tr>
+                                        <td>Jane Smith (CU2025002)</td>
+                                        <td>Safety Concern</td>
+                                        <td>Broken lights in parking lot</td>
+                                        <td>2025-01-18</td>
+                                        <td><span class="status-badge status-pending">Pending</span></td>
+                                    </tr>
+                                    <tr>
+                                        <td>John Student (CU2025001)</td>
+                                        <td>Harassment</td>
+                                        <td>Incident in library</td>
+                                        <td>2025-01-17</td>
+                                        <td><span class="status-badge status-in-progress">In Progress</span></td>
+                                    </tr>
+                                </tbody>
+                            </table>
+                        </div>
+                    </div>
+                </div>
+
+                <!-- Students Tab -->
+                <div class="tab-content" id="students">
+                    <div class="dashboard-header">
+                        <h1>Student Accounts Management</h1>
+                        <button class="btn btn-primary"><i class="fas fa-plus"></i> Generate New Credentials</button>
+                    </div>
+
+                    <div class="search-filter">
+                        <div class="search-box">
+                            <input type="text" placeholder="Search students by name, ID, or email...">
+                        </div>
+                        <div class="filter-select">
+                            <select>
+                                <option>All Departments</option>
+                                <option>Computer Science</option>
+                                <option>Engineering</option>
+                                <option>Business</option>
+                                <option>Arts</option>
+                            </select>
+                        </div>
+                        <div class="filter-select">
+                            <select>
+                                <option>All Status</option>
+                                <option>Active</option>
+                                <option>Inactive</option>
+                            </select>
+                        </div>
+                    </div>
+
+                    <div class="card">
+                        <div class="table-container">
+                            <table>
+                                <thead>
+                                    <tr>
+                                        <th>Student ID</th>
+                                        <th>Full Name</th>
+                                        <th>Email</th>
+                                        <th>Department</th>
+                                        <th>Year</th>
+                                        <th>Phone</th>
+                                        <th>Status</th>
+                                        <th>Actions</th>
+                                    </tr>
+                                </thead>
+                                <tbody>
+                                    <tr>
+                                        <td>CU2025001</td>
+                                        <td>John Student</td>
+                                        <td>john.student@cityuniversity.edu</td>
+                                        <td>Computer Science</td>
+                                        <td>2nd Year</td>
+                                        <td>+1-555-123-4567</td>
+                                        <td><span class="status-badge status-resolved">Active</span></td>
+                                        <td>
+                                            <div class="action-buttons">
+                                                <button class="btn btn-sm btn-primary">View</button>
+                                                <button class="btn btn-sm btn-danger">Deactivate</button>
+                                            </div>
+                                        </td>
+                                    </tr>
+                                    <tr>
+                                        <td>CU2025002</td>
+                                        <td>Jane Smith</td>
+                                        <td>jane.smith@cityuniversity.edu</td>
+                                        <td>Engineering</td>
+                                        <td>3rd Year</td>
+                                        <td>+1-555-987-6543</td>
+                                        <td><span class="status-badge status-resolved">Active</span></td>
+                                        <td>
+                                            <div class="action-buttons">
+                                                <button class="btn btn-sm btn-primary">View</button>
+                                                <button class="btn btn-sm btn-danger">Deactivate</button>
+                                            </div>
+                                        </td>
+                                    </tr>
+                                    <tr>
+                                        <td>CU2025003</td>
+                                        <td>Michael Johnson</td>
+                                        <td>michael.j@cityuniversity.edu</td>
+                                        <td>Business</td>
+                                        <td>1st Year</td>
+                                        <td>+1-555-456-7890</td>
+                                        <td><span class="status-badge status-resolved">Active</span></td>
+                                        <td>
+                                            <div class="action-buttons">
+                                                <button class="btn btn-sm btn-primary">View</button>
+                                                <button class="btn btn-sm btn-danger">Deactivate</button>
+                                            </div>
+                                        </td>
+                                    </tr>
+                                </tbody>
+                            </table>
+                        </div>
+                    </div>
+                </div>
+
+                <!-- Complaints Tab -->
+                <div class="tab-content" id="complaints">
+                    <div class="dashboard-header">
+                        <h1>Complaint Management</h1>
+                        <button class="btn btn-primary"><i class="fas fa-download"></i> Export Reports</button>
+                    </div>
+
+                    <div class="search-filter">
+                        <div class="search-box">
+                            <input type="text" placeholder="Search complaints...">
+                        </div>
+                        <div class="filter-select">
+                            <select>
+                                <option>All Statuses</option>
+                                <option>Pending</option>
+                                <option>In Progress</option>
+                                <option>Resolved</option>
+                            </select>
+                        </div>
+                        <div class="filter-select">
+                            <select>
+                                <option>All Types</option>
+                                <option>Harassment</option>
+                                <option>Safety Concern</option>
+                                <option>Facility Issue</option>
+                                <option>Other</option>
+                            </select>
+                        </div>
+                    </div>
+
+                    <div class="card">
+                        <div class="table-container">
+                            <table>
+                                <thead>
+                                    <tr>
+                                        <th>ID</th>
+                                        <th>Student</th>
+                                        <th>Type</th>
+                                        <th>Title</th>
+                                        <th>Date</th>
+                                        <th>Priority</th>
+                                        <th>Status</th>
+                                        <th>Actions</th>
+                                    </tr>
+                                </thead>
+                                <tbody>
+                                    <tr>
+                                        <td>#COMP001</td>
+                                        <td>Jane Smith (CU2025002)</td>
+                                        <td>Safety Concern</td>
+                                        <td>Broken lights in east parking lot</td>
+                                        <td>2025-01-18</td>
+                                        <td><span class="status-badge status-warning">Medium</span></td>
+                                        <td><span class="status-badge status-pending">Pending</span></td>
+                                        <td>
+                                            <div class="action-buttons">
+                                                <button class="btn btn-sm btn-primary">View</button>
+                                                <button class="btn btn-sm btn-success">Resolve</button>
+                                            </div>
+                                        </td>
+                                    </tr>
+                                    <tr>
+                                        <td>#COMP002</td>
+                                        <td>John Student (CU2025001)</td>
+                                        <td>Harassment</td>
+                                        <td>Incident in library study area</td>
+                                        <td>2025-01-17</td>
+                                        <td><span class="status-badge status-danger">High</span></td>
+                                        <td><span class="status-badge status-in-progress">In Progress</span></td>
+                                        <td>
+                                            <div class="action-buttons">
+                                                <button class="btn btn-sm btn-primary">View</button>
+                                                <button class="btn btn-sm btn-success">Resolve</button>
+                                            </div>
+                                        </td>
+                                    </tr>
+                                    <tr>
+                                        <td>#COMP003</td>
+                                        <td>Michael Johnson (CU2025003)</td>
+                                        <td>Facility Issue</td>
+                                        <td>Malfunctioning security camera</td>
+                                        <td>2025-01-15</td>
+                                        <td><span class="status-badge status-warning">Medium</span></td>
+                                        <td><span class="status-badge status-resolved">Resolved</span></td>
+                                        <td>
+                                            <div class="action-buttons">
+                                                <button class="btn btn-sm btn-primary">View</button>
+                                                <button class="btn btn-sm btn-warning">Reopen</button>
+                                            </div>
+                                        </td>
+                                    </tr>
+                                </tbody>
+                            </table>
+                        </div>
+                    </div>
+                </div>
+
+                <!-- Emergencies Tab -->
+                <div class="tab-content" id="emergencies">
+                    <div class="dashboard-header">
+                        <h1>Emergency Alert Management</h1>
+                        <button class="btn btn-primary"><i class="fas fa-bell"></i> Send Alert to All</button>
+                    </div>
+
+                    <div class="card">
+                        <div class="card-header">
+                            <h3 class="card-title">Active Emergency Alerts</h3>
+                        </div>
+                        <div class="table-container">
+                            <table>
+                                <thead>
+                                    <tr>
+                                        <th>Alert ID</th>
+                                        <th>Student</th>
+                                        <th>Type</th>
+                                        <th>Location</th>
+                                        <th>Time</th>
+                                        <th>Status</th>
+                                        <th>Actions</th>
+                                    </tr>
+                                </thead>
+                                <tbody>
+                                    <tr>
+                                        <td>#EMER001</td>
+                                        <td>Jane Smith (CU2025002)</td>
+                                        <td>Safety</td>
+                                        <td>East Parking Lot</td>
+                                        <td>2025-01-18 14:30</td>
+                                        <td><span class="status-badge status-active">Active</span></td>
+                                        <td>
+                                            <div class="action-buttons">
+                                                <button class="btn btn-sm btn-primary">View</button>
+                                                <button class="btn btn-sm btn-success">Respond</button>
+                                            </div>
+                                        </td>
+                                    </tr>
+                                </tbody>
+                            </table>
+                        </div>
+                    </div>
+
+                    <div class="card">
+                        <div class="card-header">
+                            <h3 class="card-title">Emergency Response History</h3>
+                        </div>
+                        <div class="table-container">
+                            <table>
+                                <thead>
+                                    <tr>
+                                        <th>Alert ID</th>
+                                        <th>Student</th>
+                                        <th>Type</th>
+                                        <th>Location</th>
+                                        <th>Time</th>
+                                        <th>Response Time</th>
+                                        <th>Status</th>
+                                    </tr>
+                                </thead>
+                                <tbody>
+                                    <tr>
+                                        <td>#EMER000</td>
+                                        <td>John Student (CU2025001)</td>
+                                        <td>Medical</td>
+                                        <td>Main Library</td>
+                                        <td>2025-01-10 10:15</td>
+                                        <td>5 minutes</td>
+                                        <td><span class="status-badge status-resolved">Resolved</span></td>
+                                    </tr>
+                                </tbody>
+                            </table>
+                        </div>
+                    </div>
+                </div>
+
+                <!-- Credentials Tab -->
+                <div class="tab-content" id="credentials">
+                    <div class="dashboard-header">
+                        <h1>Student Credentials Management</h1>
+                        <button class="btn btn-primary"><i class="fas fa-key"></i> Reset Default Password</button>
+                    </div>
+
+                    <div class="card">
+                        <div class="card-header">
+                            <h3 class="card-title">Current Credential Settings</h3>
+                        </div>
+                        <div class="institution-details">
+                            <div class="detail-item">
+                                <span class="detail-label">Student Username Pattern</span>
+                                <span class="detail-value">[StudentID] (e.g., CU2025001)</span>
+                            </div>
+                            <div class="detail-item">
+                                <span class="detail-label">Default Password</span>
+                                <span class="detail-value">safe@123</span>
+                            </div>
+                            <div class="detail-item">
+                                <span class="detail-label">Password Reset Required</span>
+                                <span class="detail-value">On First Login</span>
+                            </div>
+                            <div class="detail-item">
+                                <span class="detail-label">Active Students</span>
+                                <span class="detail-value">142</span>
+                            </div>
+                        </div>
+                    </div>
+
+                    <div class="card">
+                        <div class="card-header">
+                            <h3 class="card-title">Bulk Student Registration</h3>
+                        </div>
+                        <div style="padding: 20px;">
+                            <p>Upload a CSV file with student information to automatically create accounts:</p>
+                            <div style="display: flex; gap: 15px; margin-top: 15px;">
+                                <input type="file" accept=".csv" style="flex: 1; padding: 10px; border: 1px dashed #ddd; border-radius: 5px;">
+                                <button class="btn btn-success">Upload CSV</button>
+                            </div>
+                            <p style="margin-top: 10px; font-size: 0.9rem; color: var(--gray);">
+                                CSV format: StudentID,FirstName,LastName,Email,Department,Year
+                            </p>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </div>
+
+    <footer>
+        <div class="container">
+            <div class="footer-content">
+                <div class="footer-section">
+                    <h3>Quick Links</h3>
+                    <ul>
+                        <li><a href="index.html">Home</a></li>
+                        <li><a href="about.html">About Us</a></li>
+                        <li><a href="features.html">Features</a></li>
+                        <li><a href="contact.html">Contact</a></li>
+                    </ul>
+                </div>
+                <div class="footer-section">
+                    <h3>Legal</h3>
+                    <ul>
+                        <li><a href="#">Terms of Service</a></li>
+                        <li><a href="#">Privacy Policy</a></li>
+                        <li><a href="#">Safety Guidelines</a></li>
+                    </ul>
+                </div>
+                <div class="footer-section">
+                    <h3>Contact Us</h3>
+                    <ul>
+                        <li><i class="fas fa-envelope"></i> support@medinfohub.com</li>
+                        <li><i class="fas fa-phone"></i> +1 (234) 567-8900</li>
+                        <li><i class="fas fa-map-marker-alt"></i> 123 Safety Avenue, Secure City</li>
+                    </ul>
+                </div>
+            </div>
+            <div class="copyright">
+                <p>&copy; 2023 MedInfo Hub. All rights reserved.</p>
+            </div>
+        </div>
+    </footer>
+
+    <script>
+        document.addEventListener('DOMContentLoaded', function() {
+            // Tab navigation
+            const tabLinks = document.querySelectorAll('.sidebar a');
+            const tabContents = document.querySelectorAll('.tab-content');
+
+            tabLinks.forEach(link => {
+                link.addEventListener('click', function(e) {
+                    e.preventDefault();
+
+                    // Remove active class from all links and contents
+                    tabLinks.forEach(tab => tab.classList.remove('active'));
+                    tabContents.forEach(content => content.classList.remove('active'));
+
+                    // Add active class to clicked link
+                    this.classList.add('active');
+
+                    // Show corresponding content
+                    const tabId = this.getAttribute('data-tab');
+                    document.getElementById(tabId).classList.add('active');
+                });
+            });
+
+            // Simulate data loading from backend
+            console.log('Institution dashboard loaded successfully');
+
+            // In a real application, you would fetch data from your Flask backend
+            /*
+            fetch('/api/institution/students')
+                .then(response => response.json())
+                .then(data => {
+                    // Update the dashboard with real data
+                    updateStudentTable(data.students);
+                })
+                .catch(error => {
+                    console.error('Error fetching student data:', error);
+                });
+
+            fetch('/api/institution/complaints')
+                .then(response => response.json())
+                .then(data => {
+                    updateComplaintsTable(data.complaints);
+                })
+                .catch(error => {
+                    console.error('Error fetching complaint data:', error);
+                });
+            */
+        });
+
+        // Function to update student table with real data
+        function updateStudentTable(students) {
+            const tbody = document.querySelector('#students table tbody');
+            tbody.innerHTML = '';
+
+            students.forEach(student => {
+                const row = document.createElement('tr');
+                row.innerHTML = `
+                    <td>${student.student_id}</td>
+                    <td>${student.first_name} ${student.last_name}</td>
+                    <td>${student.email}</td>
+                    <td>${student.department}</td>
+                    <td>${student.year_of_study}</td>
+                    <td>${student.phone}</td>
+                    <td><span class="status-badge status-resolved">${student.status}</span></td>
+                    <td>
+                        <div class="action-buttons">
+                            <button class="btn btn-sm btn-primary">View</button>
+                            <button class="btn btn-sm btn-danger">Deactivate</button>
+                        </div>
+                    </td>
+                `;
+                tbody.appendChild(row);
+            });
+        }
+    </script>
+</body>
+</html>

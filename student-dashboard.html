@@ -1,0 +1,774 @@
+<!DOCTYPE html>
+<html lang="en">
+
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>SafeConnect - Student Dashboard</title>
+  <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css">
+  <style>
+    * {
+      margin: 0;
+      padding: 0;
+      box-sizing: border-box;
+      font-family: 'Segoe UI', Tahoma, Geneva, Verdana, sans-serif;
+    }
+
+    :root {
+      --primary: #6a11cb;
+      --secondary: #2575fc;
+      --accent: #ff4d94;
+      --light: #f8f9fa;
+      --dark: #212529;
+      --success: #28a745;
+      --warning: #ffc107;
+      --danger: #dc3545;
+      --gray: #6c757d;
+      --shadow: 0 10px 20px rgba(0, 0, 0, 0.1);
+      --transition: all 0.3s ease;
+    }
+
+    body {
+      background: linear-gradient(135deg, #f5f7fa 0%, #c3cfe2 100%);
+      min-height: 100vh;
+      color: var(--dark);
+    }
+
+    .container {
+      max-width: 1200px;
+      margin: 0 auto;
+      padding: 20px;
+    }
+
+    header {
+      background: linear-gradient(to right, var(--primary), var(--secondary));
+      color: white;
+      padding: 15px 0;
+      box-shadow: 0 4px 12px rgba(0, 0, 0, 0.1);
+      position: sticky;
+      top: 0;
+      z-index: 100;
+    }
+
+    .header-content {
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+    }
+
+    .logo {
+      display: flex;
+      align-items: center;
+      gap: 10px;
+      font-size: 24px;
+      font-weight: 700;
+    }
+
+    .logo i {
+      color: var(--accent);
+      font-size: 28px;
+    }
+
+    .user-info {
+      display: flex;
+      align-items: center;
+      gap: 15px;
+    }
+
+    .user-info span {
+      font-weight: 500;
+    }
+
+    .btn {
+      padding: 10px 20px;
+      border-radius: 50px;
+      border: none;
+      font-weight: 600;
+      cursor: pointer;
+      display: inline-flex;
+      align-items: center;
+      gap: 8px;
+      transition: var(--transition);
+    }
+
+    .btn-primary {
+      background: var(--accent);
+      color: white;
+    }
+
+    .btn-outline {
+      background: transparent;
+      border: 2px solid white;
+      color: white;
+    }
+
+    .btn-danger {
+      background: var(--danger);
+      color: white;
+    }
+
+    .btn:hover {
+      transform: translateY(-2px);
+      box-shadow: 0 4px 8px rgba(0, 0, 0, 0.2);
+    }
+
+    .dashboard {
+      display: grid;
+      grid-template-columns: 250px 1fr;
+      gap: 20px;
+      margin: 30px 0;
+    }
+
+    .sidebar {
+      background: white;
+      border-radius: 10px;
+      padding: 20px;
+      box-shadow: var(--shadow);
+      height: fit-content;
+      position: sticky;
+      top: 100px;
+    }
+
+    .sidebar h3 {
+      margin-bottom: 20px;
+      color: var(--primary);
+      text-align: center;
+      padding-bottom: 15px;
+      border-bottom: 1px solid #eee;
+    }
+
+    .sidebar ul {
+      list-style: none;
+    }
+
+    .sidebar ul li {
+      margin-bottom: 10px;
+    }
+
+    .sidebar ul li a {
+      display: block;
+      padding: 12px 15px;
+      border-radius: 5px;
+      color: var(--dark);
+      text-decoration: none;
+      transition: var(--transition);
+      font-weight: 500;
+    }
+
+    .sidebar ul li a:hover,
+    .sidebar ul li a.active {
+      background: linear-gradient(to right, var(--primary), var(--secondary));
+      color: white;
+      transform: translateX(5px);
+    }
+
+    .main-content {
+      background: white;
+      border-radius: 10px;
+      padding: 30px;
+      box-shadow: var(--shadow);
+    }
+
+    .dashboard-header {
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      margin-bottom: 30px;
+      padding-bottom: 15px;
+      border-bottom: 1px solid #eee;
+    }
+
+    .institution-info {
+      background: linear-gradient(135deg, rgba(106, 17, 203, 0.05), rgba(37, 117, 252, 0.05));
+      border-radius: 10px;
+      padding: 20px;
+      margin-bottom: 20px;
+      border-left: 4px solid var(--primary);
+    }
+
+    .institution-info h2 {
+      color: var(--primary);
+      margin-bottom: 10px;
+    }
+
+    .stats-cards {
+      display: grid;
+      grid-template-columns: repeat(auto-fit, minmax(200px, 1fr));
+      gap: 20px;
+      margin-bottom: 30px;
+    }
+
+    .stat-card {
+      background: var(--light);
+      border-radius: 10px;
+      padding: 20px;
+      text-align: center;
+      position: relative;
+    }
+
+    .stat-number {
+      font-size: 2rem;
+      font-weight: 700;
+    }
+
+    .form-group {
+      margin-bottom: 20px;
+    }
+
+    .form-group label {
+      display: block;
+      margin-bottom: 8px;
+      font-weight: 500;
+    }
+
+    .form-group input,
+    .form-group select,
+    .form-group textarea {
+      width: 100%;
+      padding: 12px 15px;
+      border: 1px solid #ddd;
+      border-radius: 8px;
+      font-size: 16px;
+    }
+
+    .status-badge {
+      padding: 5px 10px;
+      border-radius: 20px;
+      font-size: 12px;
+      font-weight: 600;
+      display: inline-block;
+    }
+
+    .status-pending {
+      background: #fff3cd;
+      color: #856404;
+    }
+
+    .status-in-progress {
+      background: #cce5ff;
+      color: #004085;
+    }
+
+    .status-resolved {
+      background: #d4edda;
+      color: #155724;
+    }
+
+    footer {
+      background: var(--dark);
+      color: white;
+      padding: 40px 0;
+      margin-top: 50px;
+      text-align: center;
+    }
+
+    @keyframes spin {
+      0% { transform: rotate(0deg); }
+      100% { transform: rotate(360deg); }
+    }
+
+    .btn.loading {
+      opacity: 0.7;
+      pointer-events: none;
+    }
+
+    .btn.loading::after {
+      content: '';
+      width: 16px;
+      height: 16px;
+      border: 2px solid transparent;
+      border-top: 2px solid white;
+      border-radius: 50%;
+      animation: spin 1s linear infinite;
+      margin-left: 8px;
+    }
+
+    .location-section {
+      background: #f8f9fa;
+      border-radius: 8px;
+      padding: 15px;
+      margin-bottom: 20px;
+      border-left: 4px solid var(--primary);
+    }
+
+    .location-info {
+      margin-top: 10px;
+      padding: 10px;
+      background: white;
+      border-radius: 5px;
+      font-size: 14px;
+    }
+
+    .location-actions {
+      display: flex;
+      gap: 10px;
+      margin-top: 10px;
+    }
+
+    .emergency-alert {
+      background: rgba(220, 53, 69, 0.1);
+      border: 1px solid var(--danger);
+      border-radius: 8px;
+      padding: 15px;
+      margin-top: 20px;
+      text-align: center;
+    }
+
+    .emergency-alert h3 {
+      color: var(--danger);
+      margin-bottom: 10px;
+    }
+
+    .emergency-countdown {
+      font-size: 18px;
+      font-weight: bold;
+      margin: 10px 0;
+      color: var(--danger);
+    }
+
+    .modal {
+      display: none;
+      position: fixed;
+      top: 0;
+      left: 0;
+      width: 100%;
+      height: 100%;
+      background: rgba(0, 0, 0, 0.5);
+      z-index: 1000;
+      align-items: center;
+      justify-content: center;
+    }
+
+    .modal-content {
+      background: white;
+      padding: 30px;
+      border-radius: 10px;
+      max-width: 500px;
+      width: 90%;
+      text-align: center;
+      box-shadow: 0 5px 15px rgba(0, 0, 0, 0.2);
+    }
+
+    .modal h2 {
+      margin-bottom: 15px;
+      color: var(--danger);
+    }
+
+    .modal p {
+      margin-bottom: 20px;
+    }
+
+    .modal-actions {
+      display: flex;
+      gap: 10px;
+      justify-content: center;
+    }
+
+    .alert-active {
+      animation: pulse 1.5s infinite;
+    }
+
+    @keyframes pulse {
+      0% { box-shadow: 0 0 0 0 rgba(220, 53, 69, 0.7); }
+      70% { box-shadow: 0 0 0 10px rgba(220, 53, 69, 0); }
+      100% { box-shadow: 0 0 0 0 rgba(220, 53, 69, 0); }
+    }
+  </style>
+</head>
+
+<body>
+  <header>
+    <div class="container header-content">
+      <div class="logo"><i class="fas fa-shield-alt"></i><span>SafeConnect</span></div>
+      <div class="user-info">
+        <span>Welcome, {{ student_username }}</span>
+        <a href="/student/logout" class="btn btn-outline"><i class="fas fa-sign-out-alt"></i> Logout</a>
+      </div>
+    </div>
+  </header>
+
+  <div class="container">
+    <div class="dashboard">
+      <div class="sidebar">
+        <h3>Student Dashboard</h3>
+        <ul>
+          <li><a href="#" class="active" data-tab="overview"><i class="fas fa-tachometer-alt"></i> Dashboard</a></li>
+          <li><a href="#" data-tab="complaint"><i class="fas fa-file-alt"></i> File Complaint</a></li>
+          <li><a href="#" data-tab="history"><i class="fas fa-history"></i> Complaint Status</a></li>
+        </ul>
+      </div>
+
+      <div class="main-content">
+        <!-- Overview -->
+        <div class="tab-content active" id="overview">
+          <div class="institution-info">
+            <h2>{{ institution_name }}</h2>
+            <p>{{ institution_address }}</p>
+            <p><strong>Contact:</strong> {{ institution_contact }}</p>
+          </div>
+
+          <div class="stats-cards">
+            <div class="stat-card">
+              <i class="fas fa-exclamation-circle" style="color: var(--primary); font-size: 28px;"></i>
+              <div class="stat-number">{{ total_complaints }}</div>
+              <p>Total Complaints</p>
+            </div>
+            <div class="stat-card">
+              <i class="fas fa-check-circle" style="color: var(--success); font-size: 28px;"></i>
+              <div class="stat-number">{{ resolved_complaints }}</div>
+              <p>Resolved Complaints</p>
+            </div>
+          </div>
+        </div>
+
+        <!-- File Complaint -->
+        <div class="tab-content" id="complaint">
+          <div class="dashboard-header">
+            <h1>File a Complaint</h1>
+          </div>
+          <div class="card">
+            <form id="complaintForm" method="POST" action="/submit_complaint">
+              <div class="form-group">
+                <label for="studentName">Your Name *</label>
+                <input type="text" id="studentName" name="studentName" placeholder="Enter your full name" required>
+              </div>
+              <div class="form-group">
+                <label for="complaintTitle">Complaint Title *</label>
+                <input type="text" id="complaintTitle" name="complaintTitle" placeholder="Enter complaint title" required>
+              </div>
+              <div class="form-group">
+                <label for="complaintDescription">Description *</label>
+                <textarea id="complaintDescription" name="complaintDescription" rows="5" placeholder="Describe your issue..." required></textarea>
+              </div>
+
+              <!-- Location Section -->
+              <div class="location-section">
+                <h3><i class="fas fa-map-marker-alt"></i> Location Information</h3>
+                <p>Add your current location to help us respond faster</p>
+
+                <div class="location-actions">
+                  <button type="button" id="getLocationBtn" class="btn btn-primary">
+                    <i class="fas fa-location-arrow"></i> Get Current Location
+                  </button>
+                  <button type="button" id="manualLocationBtn" class="btn btn-outline" style="color: var(--dark); border-color: var(--gray);">
+                    <i class="fas fa-edit"></i> Enter Manually
+                  </button>
+                </div>
+
+                <div class="location-info" id="locationInfo" style="display: none;">
+                  <p><strong>Coordinates:</strong> <span id="coordinates">Not set</span></p>
+                  <p><strong>Address:</strong> <span id="address">Not set</span></p>
+                </div>
+
+                <div id="manualLocationInput" style="display: none; margin-top: 10px;">
+                  <input type="text" id="manualAddress" name="manualAddress" placeholder="Enter your address">
+                </div>
+
+                <input type="hidden" id="latitude" name="latitude">
+                <input type="hidden" id="longitude" name="longitude">
+                <input type="hidden" id="locationAddress" name="locationAddress">
+              </div>
+
+              <button type="submit" class="btn btn-primary" style="width: 100%;">
+                <i class="fas fa-paper-plane"></i> Submit Complaint
+              </button>
+            </form>
+
+            <!-- Emergency Alert Section -->
+            <div class="emergency-alert">
+              <h3><i class="fas fa-exclamation-triangle"></i> Emergency Alert</h3>
+              <p>Use this only in case of immediate danger or emergency situations</p>
+              <button id="emergencyBtn" class="btn btn-danger" style="width: 100%; margin-top: 10px;">
+                <i class="fas fa-bell"></i> Activate Emergency Alert
+              </button>
+            </div>
+          </div>
+        </div>
+
+        <!-- Complaint Status -->
+        <div class="tab-content" id="history">
+          <div class="dashboard-header">
+            <h1>Complaint Status</h1>
+          </div>
+          <div class="card">
+            <form method="GET" action="/complaint_status">
+              <div class="form-group">
+                <label for="complaintId">Complaint ID *</label>
+                <input type="text" id="complaintId" name="complaintId" placeholder="Enter your complaint ID" required>
+              </div>
+              <button type="submit" class="btn btn-primary" style="width:100%;">Search</button>
+            </form>
+
+            {% if complaint %}
+            <div style="margin-top:20px;">
+              <h3>Complaint Details</h3>
+              <p><strong>ID:</strong> {{ complaint.id }}</p>
+              <p><strong>Name:</strong> {{ complaint.student_name }}</p>
+              <p><strong>Title:</strong> {{ complaint.subject }}</p>
+              <p><strong>Description:</strong> {{ complaint.description }}</p>
+              <p><strong>Status:</strong>
+                <span class="status-badge
+                  {% if complaint.status == 'resolved' %}status-resolved
+                  {% elif complaint.status == 'in_progress' %}status-in-progress
+                  {% else %}status-pending{% endif %}">
+                  {{ complaint.status | capitalize }}
+                </span>
+              </p>
+            </div>
+            {% endif %}
+          </div>
+        </div>
+      </div>
+    </div>
+  </div>
+
+  <!-- Emergency Alert Modal -->
+  <div class="modal" id="emergencyModal">
+    <div class="modal-content">
+      <h2><i class="fas fa-exclamation-triangle"></i> Emergency Alert</h2>
+      <p>You are about to activate an emergency alert. This will notify campus security and emergency services.</p>
+      <p class="emergency-countdown" id="countdown">10</p>
+      <p>Click "Cancel" to stop the countdown.</p>
+      <div class="modal-actions">
+        <button id="confirmEmergency" class="btn btn-danger">Confirm Emergency</button>
+        <button id="cancelEmergency" class="btn btn-outline" style="color: var(--dark); border-color: var(--gray);">Cancel</button>
+      </div>
+    </div>
+  </div>
+
+  <footer>
+    <p>&copy; 2025 SafeConnect. All Rights Reserved.</p>
+  </footer>
+
+  <script>
+    document.addEventListener('DOMContentLoaded', function () {
+      const tabLinks = document.querySelectorAll('.sidebar a[data-tab]');
+      const tabContents = document.querySelectorAll('.tab-content');
+
+      tabLinks.forEach(link => {
+        link.addEventListener('click', function (e) {
+          e.preventDefault();
+          const targetId = this.getAttribute('data-tab');
+          tabLinks.forEach(l => l.classList.remove('active'));
+          tabContents.forEach(c => c.classList.remove('active'));
+          this.classList.add('active');
+          document.getElementById(targetId).classList.add('active');
+        });
+      });
+
+      // Location functionality
+      const getLocationBtn = document.getElementById('getLocationBtn');
+      const manualLocationBtn = document.getElementById('manualLocationBtn');
+      const locationInfo = document.getElementById('locationInfo');
+      const manualLocationInput = document.getElementById('manualLocationInput');
+      const coordinatesSpan = document.getElementById('coordinates');
+      const addressSpan = document.getElementById('address');
+      const latitudeInput = document.getElementById('latitude');
+      const longitudeInput = document.getElementById('longitude');
+      const locationAddressInput = document.getElementById('locationAddress');
+      const manualAddressInput = document.getElementById('manualAddress');
+
+      let currentLocation = null;
+
+      // Get current location
+      getLocationBtn.addEventListener('click', function() {
+        if (navigator.geolocation) {
+          getLocationBtn.classList.add('loading');
+          navigator.geolocation.getCurrentPosition(
+            function(position) {
+              const lat = position.coords.latitude;
+              const lng = position.coords.longitude;
+
+              // Store coordinates
+              currentLocation = { lat, lng };
+              latitudeInput.value = lat;
+              longitudeInput.value = lng;
+
+              // Display coordinates
+              coordinatesSpan.textContent = `${lat.toFixed(6)}, ${lng.toFixed(6)}`;
+
+              // Try to get address from coordinates
+              getAddressFromCoordinates(lat, lng);
+
+              // Show location info
+              locationInfo.style.display = 'block';
+              manualLocationInput.style.display = 'none';
+
+              getLocationBtn.classList.remove('loading');
+            },
+            function(error) {
+              console.error('Error getting location:', error);
+              alert('Unable to get your location. Please try manual entry.');
+              getLocationBtn.classList.remove('loading');
+            }
+          );
+        } else {
+          alert('Geolocation is not supported by this browser. Please use manual entry.');
+        }
+      });
+
+      // Manual location entry
+      manualLocationBtn.addEventListener('click', function() {
+        locationInfo.style.display = 'none';
+        manualLocationInput.style.display = 'block';
+
+        // Clear any automatic location data
+        currentLocation = null;
+        latitudeInput.value = '';
+        longitudeInput.value = '';
+        locationAddressInput.value = manualAddressInput.value;
+      });
+
+      // Update location address when manual address changes
+      manualAddressInput.addEventListener('input', function() {
+        locationAddressInput.value = this.value;
+      });
+
+      // Function to get address from coordinates
+      function getAddressFromCoordinates(lat, lng) {
+        // Using OpenStreetMap Nominatim API for reverse geocoding
+        fetch(`https://nominatim.openstreetmap.org/reverse?format=json&lat=${lat}&lon=${lng}`)
+          .then(response => response.json())
+          .then(data => {
+            if (data && data.display_name) {
+              const address = data.display_name;
+              addressSpan.textContent = address;
+              locationAddressInput.value = address;
+            } else {
+              addressSpan.textContent = 'Address not available';
+            }
+          })
+          .catch(error => {
+            console.error('Error getting address:', error);
+            addressSpan.textContent = 'Address not available';
+          });
+      }
+
+      // Emergency alert functionality
+      const emergencyBtn = document.getElementById('emergencyBtn');
+      const emergencyModal = document.getElementById('emergencyModal');
+      const confirmEmergencyBtn = document.getElementById('confirmEmergency');
+      const cancelEmergencyBtn = document.getElementById('cancelEmergency');
+      const countdownElement = document.getElementById('countdown');
+
+      let countdown;
+      let countdownValue = 10;
+
+      emergencyBtn.addEventListener('click', function() {
+        // Start emergency countdown
+        emergencyModal.style.display = 'flex';
+        countdownValue = 10;
+        countdownElement.textContent = countdownValue;
+
+        countdown = setInterval(function() {
+          countdownValue--;
+          countdownElement.textContent = countdownValue;
+
+          if (countdownValue <= 0) {
+            clearInterval(countdown);
+            triggerEmergencyAlert();
+          }
+        }, 1000);
+      });
+
+      cancelEmergencyBtn.addEventListener('click', function() {
+        clearInterval(countdown);
+        emergencyModal.style.display = 'none';
+      });
+
+      confirmEmergencyBtn.addEventListener('click', function() {
+        clearInterval(countdown);
+        triggerEmergencyAlert();
+      });
+
+      function triggerEmergencyAlert() {
+        emergencyModal.style.display = 'none';
+
+        // Get current location for emergency
+        if (navigator.geolocation) {
+          navigator.geolocation.getCurrentPosition(
+            function(position) {
+              const lat = position.coords.latitude;
+              const lng = position.coords.longitude;
+
+              // Send emergency alert with location
+              sendEmergencyAlert(lat, lng);
+            },
+            function(error) {
+              // Send emergency alert without precise location
+              sendEmergencyAlert();
+            }
+          );
+        } else {
+          // Send emergency alert without location
+          sendEmergencyAlert();
+        }
+      }
+
+      function sendEmergencyAlert(lat = null, lng = null) {
+        // In a real application, this would send an alert to security/campus authorities
+        const emergencyData = {
+          type: 'emergency',
+          studentName: document.getElementById('studentName').value || 'Unknown',
+          timestamp: new Date().toISOString(),
+          location: lat && lng ? { lat, lng } : null,
+          address: locationAddressInput.value || manualAddressInput.value || null
+        };
+
+        console.log('Emergency alert sent:', emergencyData);
+
+        // Visual feedback
+        emergencyBtn.innerHTML = '<i class="fas fa-bell"></i> Emergency Alert Sent!';
+        emergencyBtn.classList.add('alert-active');
+        emergencyBtn.disabled = true;
+
+        // Show confirmation
+        alert('Emergency alert has been sent! Campus security has been notified.');
+
+        // Reset button after 30 seconds
+        setTimeout(function() {
+          emergencyBtn.innerHTML = '<i class="fas fa-bell"></i> Activate Emergency Alert';
+          emergencyBtn.classList.remove('alert-active');
+          emergencyBtn.disabled = false;
+        }, 30000);
+      }
+
+      // ✅ AJAX complaint submission with popup
+      const complaintForm = document.getElementById('complaintForm');
+      complaintForm.addEventListener('submit', async function (e) {
+        e.preventDefault();
+
+        // Make sure location data is included if available
+        if (manualAddressInput.value) {
+          locationAddressInput.value = manualAddressInput.value;
+        }
+
+        const formData = new FormData(complaintForm);
+        const button = complaintForm.querySelector('button[type="submit"]');
+        button.classList.add('loading');
+
+        try {
+          const response = await fetch('/submit_complaint', {
+            method: 'POST',
+            body: formData
+          });
+          const result = await response.json();
+          button.classList.remove('loading');
+
+          if (result.success) {
+            alert(`✅ Complaint submitted successfully!\nYour Complaint ID is: ${result.complaint_id}`);
+            complaintForm.reset();
+            locationInfo.style.display = 'none';
+            manualLocationInput.style.display = 'none';
+          } else {
+            alert(`❌ Error: ${result.error}`);
+          }
+        } catch (err) {
+          button.classList.remove('loading');
+          alert('⚠️ Something went wrong. Please try again.');
+        }
+      });
+    });
+  </script>
+</body>
+</html>

@@ -1,0 +1,759 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Features - SafeConnect</title>
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css">
+    <style>
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+            font-family: 'Segoe UI', Tahoma, Geneva, Verdana, sans-serif;
+        }
+
+        :root {
+            --primary: #6a11cb;
+            --secondary: #2575fc;
+            --accent: #ff4d94;
+            --light: #f8f9fa;
+            --dark: #212529;
+            --success: #28a745;
+            --warning: #ffc107;
+            --danger: #dc3545;
+            --gray: #6c757d;
+        }
+
+        body {
+            background: linear-gradient(135deg, #f5f7fa 0%, #c3cfe2 100%);
+            min-height: 100vh;
+            color: var(--dark);
+        }
+
+        .container {
+            max-width: 1200px;
+            margin: 0 auto;
+            padding: 20px;
+        }
+
+        header {
+            background: linear-gradient(to right, var(--primary), var(--secondary));
+            color: white;
+            padding: 15px 0;
+            box-shadow: 0 4px 12px rgba(0, 0, 0, 0.1);
+            position: sticky;
+            top: 0;
+            z-index: 100;
+        }
+
+        .header-content {
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+        }
+
+        .logo {
+            display: flex;
+            align-items: center;
+            gap: 10px;
+            font-size: 24px;
+            font-weight: 700;
+        }
+
+        .logo i {
+            color: var(--accent);
+        }
+
+        nav ul {
+            display: flex;
+            list-style: none;
+            gap: 25px;
+        }
+
+        nav a {
+            color: white;
+            text-decoration: none;
+            font-weight: 500;
+            transition: all 0.3s ease;
+            padding: 5px 10px;
+            border-radius: 4px;
+        }
+
+        nav a:hover, nav a.active {
+            background: rgba(255, 255, 255, 0.2);
+        }
+
+        .btn {
+            padding: 10px 20px;
+            border-radius: 50px;
+            border: none;
+            font-weight: 600;
+            cursor: pointer;
+            transition: all 0.3s ease;
+            display: inline-flex;
+            align-items: center;
+            gap: 8px;
+        }
+
+        .btn-primary {
+            background: var(--accent);
+            color: white;
+        }
+
+        .btn-outline {
+            background: transparent;
+            border: 2px solid white;
+            color: white;
+        }
+
+        .btn:hover {
+            transform: translateY(-2px);
+            box-shadow: 0 4px 8px rgba(0, 0, 0, 0.2);
+        }
+
+        .features-hero {
+            text-align: center;
+            padding: 80px 20px;
+            background: linear-gradient(135deg, rgba(106, 17, 203, 0.1) 0%, rgba(37, 117, 252, 0.1) 100%);
+            border-radius: 15px;
+            margin: 30px 0;
+        }
+
+        .features-hero h1 {
+            font-size: 3.2rem;
+            margin-bottom: 20px;
+            background: linear-gradient(to right, var(--primary), var(--secondary));
+            -webkit-background-clip: text;
+            -webkit-text-fill-color: transparent;
+        }
+
+        .features-hero p {
+            font-size: 1.3rem;
+            max-width: 800px;
+            margin: 0 auto;
+            color: var(--gray);
+            line-height: 1.6;
+        }
+
+        .features-grid {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(350px, 1fr));
+            gap: 35px;
+            margin: 60px 0;
+        }
+
+        .feature-card {
+            background: white;
+            border-radius: 15px;
+            padding: 40px 30px;
+            box-shadow: 0 10px 30px rgba(0, 0, 0, 0.1);
+            transition: all 0.3s ease;
+            text-align: center;
+            border-top: 4px solid var(--primary);
+            position: relative;
+            overflow: hidden;
+        }
+
+        .feature-card::before {
+            content: '';
+            position: absolute;
+            top: 0;
+            left: 0;
+            right: 0;
+            height: 4px;
+            background: linear-gradient(to right, var(--primary), var(--secondary));
+        }
+
+        .feature-card:hover {
+            transform: translateY(-10px);
+            box-shadow: 0 20px 40px rgba(0, 0, 0, 0.15);
+        }
+
+        .feature-icon {
+            font-size: 50px;
+            margin-bottom: 25px;
+            background: linear-gradient(to right, var(--primary), var(--secondary));
+            -webkit-background-clip: text;
+            -webkit-text-fill-color: transparent;
+            transition: transform 0.3s ease;
+        }
+
+        .feature-card:hover .feature-icon {
+            transform: scale(1.1);
+        }
+
+        .feature-card h3 {
+            font-size: 1.5rem;
+            margin-bottom: 15px;
+            color: var(--primary);
+        }
+
+        .feature-card p {
+            color: var(--gray);
+            line-height: 1.6;
+            margin-bottom: 20px;
+        }
+
+        .feature-benefits {
+            text-align: left;
+            margin-top: 20px;
+        }
+
+        .feature-benefits ul {
+            list-style: none;
+            padding: 0;
+        }
+
+        .feature-benefits li {
+            padding: 8px 0;
+            color: var(--gray);
+            display: flex;
+            align-items: center;
+            gap: 10px;
+        }
+
+        .feature-benefits li::before {
+            content: '✓';
+            color: var(--success);
+            font-weight: bold;
+        }
+
+        .categories-section {
+            margin: 80px 0;
+        }
+
+        .section-title {
+            text-align: center;
+            margin-bottom: 50px;
+        }
+
+        .section-title h2 {
+            font-size: 2.5rem;
+            color: var(--primary);
+            margin-bottom: 15px;
+        }
+
+        .section-title p {
+            font-size: 1.2rem;
+            color: var(--gray);
+            max-width: 700px;
+            margin: 0 auto;
+            line-height: 1.6;
+        }
+
+        .category-tabs {
+            display: flex;
+            justify-content: center;
+            gap: 20px;
+            margin-bottom: 40px;
+            flex-wrap: wrap;
+        }
+
+        .category-tab {
+            padding: 12px 25px;
+            background: white;
+            border: 2px solid var(--primary);
+            border-radius: 25px;
+            color: var(--primary);
+            font-weight: 600;
+            cursor: pointer;
+            transition: all 0.3s ease;
+        }
+
+        .category-tab.active {
+            background: var(--primary);
+            color: white;
+        }
+
+        .category-tab:hover {
+            transform: translateY(-2px);
+            box-shadow: 0 5px 15px rgba(106, 17, 203, 0.2);
+        }
+
+        .comparison-section {
+            background: white;
+            border-radius: 15px;
+            padding: 50px;
+            box-shadow: 0 10px 30px rgba(0, 0, 0, 0.1);
+            margin: 80px 0;
+        }
+
+        .comparison-grid {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(300px, 1fr));
+            gap: 40px;
+        }
+
+        .comparison-card {
+            text-align: center;
+            padding: 30px;
+        }
+
+        .comparison-icon {
+            font-size: 40px;
+            margin-bottom: 20px;
+            color: var(--primary);
+        }
+
+        .comparison-card h3 {
+            margin-bottom: 15px;
+            color: var(--primary);
+        }
+
+        .cta-section {
+            text-align: center;
+            padding: 80px 0;
+            background: linear-gradient(135deg, rgba(106, 17, 203, 0.05) 0%, rgba(37, 117, 252, 0.05) 100%);
+            border-radius: 15px;
+            margin: 80px 0;
+        }
+
+        .cta-section h2 {
+            font-size: 2.5rem;
+            margin-bottom: 25px;
+            color: var(--primary);
+        }
+
+        .cta-section p {
+            font-size: 1.2rem;
+            max-width: 700px;
+            margin: 0 auto 40px;
+            color: var(--gray);
+            line-height: 1.6;
+        }
+
+        .cta-buttons {
+            display: flex;
+            gap: 20px;
+            justify-content: center;
+            flex-wrap: wrap;
+        }
+
+        footer {
+            background: var(--dark);
+            color: white;
+            padding: 60px 0 30px;
+            margin-top: 80px;
+        }
+
+        .footer-content {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(280px, 1fr));
+            gap: 40px;
+        }
+
+        .footer-section h3 {
+            margin-bottom: 25px;
+            font-size: 1.3rem;
+            color: var(--accent);
+        }
+
+        .footer-section ul {
+            list-style: none;
+        }
+
+        .footer-section ul li {
+            margin-bottom: 12px;
+        }
+
+        .footer-section a {
+            color: #ddd;
+            text-decoration: none;
+            transition: all 0.3s ease;
+            display: flex;
+            align-items: center;
+            gap: 10px;
+        }
+
+        .footer-section a:hover {
+            color: white;
+            transform: translateX(5px);
+        }
+
+        .copyright {
+            text-align: center;
+            margin-top: 50px;
+            padding-top: 30px;
+            border-top: 1px solid rgba(255, 255, 255, 0.1);
+            color: #aaa;
+        }
+
+        @media (max-width: 768px) {
+            nav ul {
+                display: none;
+            }
+
+            .features-hero h1 {
+                font-size: 2.5rem;
+            }
+
+            .features-grid {
+                grid-template-columns: 1fr;
+            }
+
+            .category-tabs {
+                flex-direction: column;
+                align-items: center;
+            }
+
+            .cta-buttons {
+                flex-direction: column;
+                align-items: center;
+            }
+
+            .cta-buttons .btn {
+                width: 100%;
+                max-width: 300px;
+            }
+        }
+
+        .floating {
+            animation: floating 3s ease-in-out infinite;
+        }
+
+        @keyframes floating {
+            0%, 100% { transform: translateY(0px); }
+            50% { transform: translateY(-10px); }
+        }
+
+        .feature-highlight {
+            background: linear-gradient(135deg, var(--primary), var(--secondary));
+            color: white;
+            padding: 60px 40px;
+            border-radius: 15px;
+            margin: 60px 0;
+            text-align: center;
+        }
+
+        .feature-highlight h2 {
+            font-size: 2.2rem;
+            margin-bottom: 20px;
+        }
+
+        .feature-highlight p {
+            font-size: 1.2rem;
+            max-width: 800px;
+            margin: 0 auto;
+            opacity: 0.9;
+        }
+    </style>
+</head>
+<body>
+    <header>
+        <div class="container header-content">
+            <div class="logo">
+                <i class="fas fa-shield-alt"></i>
+                <span>SafeConnect</span>
+            </div>
+            <nav>
+                <ul>
+                    <li><a href="{{ url_for('index') }}">Home</a></li>
+                    <li><a href="{{ url_for('about') }}">About</a></li>
+                    <li><a href="{{ url_for('features') }}" style="background: rgba(255,255,255,0.2);">Features</a></li>
+                    <li><a href="{{ url_for('contact') }}">Contact</a></li>
+                </ul>
+            </nav>
+        </div>
+    </header>
+
+    <div class="container">
+        <section class="features-hero">
+            <h1>Comprehensive Safety Features</h1>
+            <p>Discover how SafeConnect combines cutting-edge technology with institutional collaboration to create a safer environment for women on campus and beyond.</p>
+        </section>
+
+        <section class="categories-section">
+            <div class="section-title">
+                <h2>For Students & Individuals</h2>
+                <p>Personal safety features designed to protect and empower every user</p>
+            </div>
+
+            <div class="features-grid">
+                <div class="feature-card">
+                    <div class="feature-icon floating">
+                        <i class="fas fa-user-shield"></i>
+                    </div>
+                    <h3>Personal Safety Profile</h3>
+                    <p>Create your secure personal safety profile with emergency contacts, medical information, and custom safety preferences.</p>
+                    <div class="feature-benefits">
+                        <ul>
+                            <li>Multiple emergency contact setup</li>
+                            <li>Medical information storage</li>
+                            <li>Custom safety preferences</li>
+                            <li>Privacy-controlled profile</li>
+                        </ul>
+                    </div>
+                </div>
+
+                <div class="feature-card">
+                    <div class="feature-icon floating">
+                        <i class="fas fa-bell"></i>
+                    </div>
+                    <h3>One-Tap Emergency Alert</h3>
+                    <p>Instant emergency notification system that alerts campus security and your emergency contacts with your precise location.</p>
+                    <div class="feature-benefits">
+                        <ul>
+                            <li>Single-tap activation</li>
+                            <li>Automatic location sharing</li>
+                            <li>Multiple contact notification</li>
+                            <li>Campus security integration</li>
+                        </ul>
+                    </div>
+                </div>
+
+                <div class="feature-card">
+                    <div class="feature-icon floating">
+                        <i class="fas fa-map-marker-alt"></i>
+                    </div>
+                    <h3>Live Location Tracking</h3>
+                    <p>Real-time GPS tracking that shares your location with trusted contacts during emergencies or scheduled safety checks.</p>
+                    <div class="feature-benefits">
+                        <ul>
+                            <li>Real-time location sharing</li>
+                            <li>Safe route planning</li>
+                            <li>Geofenced safe zones</li>
+                            <li>Battery-efficient tracking</li>
+                        </ul>
+                    </div>
+                </div>
+            </div>
+        </section>
+
+        <section class="feature-highlight">
+            <h2>Smart Safety Network</h2>
+            <p>Our platform connects students, institutions, and security personnel in a coordinated safety ecosystem that responds instantly to emergencies and prevents incidents before they happen.</p>
+        </section>
+
+        <section class="categories-section">
+            <div class="section-title">
+                <h2>For Institutions & Administrators</h2>
+                <p>Comprehensive tools for managing campus safety and student welfare</p>
+            </div>
+
+            <div class="features-grid">
+                <div class="feature-card">
+                    <div class="feature-icon floating">
+                        <i class="fas fa-university"></i>
+                    </div>
+                    <h3>Institution Dashboard</h3>
+                    <p>Centralized administrative dashboard for monitoring campus safety, managing incidents, and analyzing safety patterns.</p>
+                    <div class="feature-benefits">
+                        <ul>
+                            <li>Real-time incident monitoring</li>
+                            <li>Student safety analytics</li>
+                            <li>Automated reporting</li>
+                            <li>Multi-admin access</li>
+                        </ul>
+                    </div>
+                </div>
+
+                <div class="feature-card">
+                    <div class="feature-icon floating">
+                        <i class="fas fa-comment-dots"></i>
+                    </div>
+                    <h3>Complaint Management</h3>
+                    <p>Streamlined system for receiving, tracking, and resolving student complaints with complete transparency.</p>
+                    <div class="feature-benefits">
+                        <ul>
+                            <li>Digital complaint submission</li>
+                            <li>Status tracking portal</li>
+                            <li>Secure communication channel</li>
+                            <li>Resolution timeline</li>
+                        </ul>
+                    </div>
+                </div>
+
+                <div class="feature-card">
+                    <div class="feature-icon floating">
+                        <i class="fas fa-chart-bar"></i>
+                    </div>
+                    <h3>Safety Analytics</h3>
+                    <p>Comprehensive analytics and reporting tools to identify safety trends and improve campus security measures.</p>
+                    <div class="feature-benefits">
+                        <ul>
+                            <li>Incident trend analysis</li>
+                            <li>Response time metrics</li>
+                            <li>Safety hotspot identification</li>
+                            <li>Custom report generation</li>
+                        </ul>
+                    </div>
+                </div>
+            </div>
+        </section>
+
+        <section class="comparison-section">
+            <div class="section-title">
+                <h2>Why SafeConnect Stands Out</h2>
+                <p>Compare our comprehensive approach to traditional safety measures</p>
+            </div>
+            <div class="comparison-grid">
+                <div class="comparison-card">
+                    <div class="comparison-icon">
+                        <i class="fas fa-bolt"></i>
+                    </div>
+                    <h3>Instant Response</h3>
+                    <p>Traditional methods rely on phone calls and manual alerts. SafeConnect provides instant automated notifications to all relevant parties.</p>
+                </div>
+                <div class="comparison-card">
+                    <div class="comparison-icon">
+                        <i class="fas fa-network-wired"></i>
+                    </div>
+                    <h3>Integrated Network</h3>
+                    <p>Unlike standalone apps, we create a connected safety ecosystem involving students, institutions, and security personnel.</p>
+                </div>
+                <div class="comparison-card">
+                    <div class="comparison-icon">
+                        <i class="fas fa-shield-alt"></i>
+                    </div>
+                    <h3>Proactive Protection</h3>
+                    <p>We focus on prevention through analytics and community awareness, not just emergency response.</p>
+                </div>
+            </div>
+        </section>
+
+        <section class="categories-section">
+            <div class="section-title">
+                <h2>Advanced Security Features</h2>
+                <p>Enterprise-grade security ensuring your data and privacy are always protected</p>
+            </div>
+
+            <div class="features-grid">
+                <div class="feature-card">
+                    <div class="feature-icon floating">
+                        <i class="fas fa-lock"></i>
+                    </div>
+                    <h3>End-to-End Encryption</h3>
+                    <p>All data transmitted through SafeConnect is protected with military-grade encryption standards.</p>
+                    <div class="feature-benefits">
+                        <ul>
+                            <li>256-bit encryption</li>
+                            <li>Secure data transmission</li>
+                            <li>Encrypted storage</li>
+                            <li>Regular security audits</li>
+                        </ul>
+                    </div>
+                </div>
+
+                <div class="feature-card">
+                    <div class="feature-icon floating">
+                        <i class="fas fa-user-secret"></i>
+                    </div>
+                    <h3>Privacy Control</h3>
+                    <p>Complete control over your data with customizable privacy settings and transparent data usage policies.</p>
+                    <div class="feature-benefits">
+                        <ul>
+                            <li>Granular privacy settings</li>
+                            <li>Data usage transparency</li>
+                            <li>Right to be forgotten</li>
+                            <li>Consent-based sharing</li>
+                        </ul>
+                    </div>
+                </div>
+
+                <div class="feature-card">
+                    <div class="feature-icon floating">
+                        <i class="fas fa-mobile-alt"></i>
+                    </div>
+                    <h3>Cross-Platform Accessibility</h3>
+                    <p>Access SafeConnect features seamlessly across all your devices with synchronized data and settings.</p>
+                    <div class="feature-benefits">
+                        <ul>
+                            <li>Mobile app availability</li>
+                            <li>Web portal access</li>
+                            <li>Cross-device sync</li>
+                            <li>Offline functionality</li>
+                        </ul>
+                    </div>
+                </div>
+            </div>
+        </section>
+
+        <section class="cta-section">
+            <h2>Ready to Experience Comprehensive Safety?</h2>
+            <p>Join thousands of students and institutions who trust SafeConnect for their safety needs. Get started today and experience the peace of mind that comes with comprehensive protection.</p>
+            <div class="cta-buttons">
+                <button class="btn btn-primary" onclick="window.location.href='{{ url_for('institution_register_page') }}'">
+                    <i class="fas fa-university"></i> Register Your Institution
+                </button>
+                <button class="btn btn-outline" style="color: var(--primary); border-color: var(--primary);" onclick="window.location.href='{{ url_for('contact') }}'">
+                    <i class="fas fa-calendar"></i> Schedule a Demo
+                </button>
+            </div>
+        </section>
+    </div>
+
+    <footer>
+        <div class="container">
+            <div class="footer-content">
+                <div class="footer-section">
+                    <h3>Quick Links</h3>
+                    <ul>
+                        <li><a href="{{ url_for('index') }}"><i class="fas fa-home"></i> Home</a></li>
+                        <li><a href="{{ url_for('about') }}"><i class="fas fa-info-circle"></i> About Us</a></li>
+                        <li><a href="{{ url_for('features') }}"><i class="fas fa-star"></i> Features</a></li>
+                        <li><a href="{{ url_for('contact') }}"><i class="fas fa-envelope"></i> Contact</a></li>
+                    </ul>
+                </div>
+                <div class="footer-section">
+                    <h3>Legal</h3>
+                    <ul>
+                        <li><a href="#"><i class="fas fa-file-contract"></i> Terms of Service</a></li>
+                        <li><a href="#"><i class="fas fa-shield-alt"></i> Privacy Policy</a></li>
+                        <li><a href="#"><i class="fas fa-gavel"></i> Safety Guidelines</a></li>
+                    </ul>
+                </div>
+                <div class="footer-section">
+                    <h3>Contact Us</h3>
+                    <ul>
+                        <li><a href="mailto:support@safeconnect.com"><i class="fas fa-envelope"></i> support@safeconnect.com</a></li>
+                        <li><a href="tel:+919048264353"><i class="fas fa-phone"></i> +91-9048264353</a></li>
+                        <li><a href="#"><i class="fas fa-map-marker-alt"></i> Security Hub, Tech Park, Bangalore</a></li>
+                    </ul>
+                </div>
+            </div>
+            <div class="copyright">
+                <p>&copy; 2024 SafeConnect. Empowering women through innovative safety solutions. All rights reserved.</p>
+            </div>
+        </div>
+    </footer>
+
+    <script>
+        document.addEventListener('DOMContentLoaded', function() {
+            // Add floating animation to feature icons with staggered delay
+            const featureIcons = document.querySelectorAll('.feature-icon');
+            featureIcons.forEach((icon, index) => {
+                icon.style.animationDelay = `${index * 0.2}s`;
+            });
+
+            // Simple tab functionality for category tabs
+            const categoryTabs = document.querySelectorAll('.category-tab');
+            categoryTabs.forEach(tab => {
+                tab.addEventListener('click', function() {
+                    categoryTabs.forEach(t => t.classList.remove('active'));
+                    this.classList.add('active');
+                    // Add functionality to filter features by category if needed
+                });
+            });
+
+            // Add scroll animation for feature cards
+            const featureCards = document.querySelectorAll('.feature-card');
+            const observer = new IntersectionObserver((entries) => {
+                entries.forEach(entry => {
+                    if (entry.isIntersecting) {
+                        entry.target.style.opacity = '1';
+                        entry.target.style.transform = 'translateY(0)';
+                    }
+                });
+            }, { threshold: 0.1 });
+
+            featureCards.forEach(card => {
+                card.style.opacity = '0';
+                card.style.transform = 'translateY(20px)';
+                card.style.transition = 'all 0.6s ease';
+                observer.observe(card);
+            });
+        });
+    </script>
+</body>
+</html>
